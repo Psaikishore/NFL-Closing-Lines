@@ -1,4 +1,4 @@
-# Can a Model Beat the Line?
+# NFL Closing Lines: can a model beat the line?
 
 Code and data to reproduce the report *Can a Model Beat the Line? Forecasting NFL games against the opening and closing point spread* (`reports/department_report.pdf`, Department of Finance and Risk Engineering, NYU Tandon, December 2026).
 
@@ -94,7 +94,7 @@ cd reports && pdflatex department_report && bibtex department_report && pdflatex
 The full trade tape is 2.4 GB, above GitHub's file limits, so it is attached to the release `v1.0` of this repository as two parts, `kalshi_trades_2025.parquet` and `kalshi_trades_2026.parquet`. To fetch them:
 
 ```bash
-python scripts/tape_parts.py download --repo OWNER/NAME --tag v1.0
+python scripts/tape_parts.py download --repo Psaikishore/NFL-Closing-Lines --tag v1.0
 ```
 
 Every script reads the parts directly. Alternatively, rebuild the tape yourself (several hours, no key needed):
@@ -109,4 +109,4 @@ python scripts/pull_kalshi.py
 
 ## Publishing the tape as a release
 
-The two tape parts, `data/raw/kalshi_trades_2025.parquet` (0.4 GB) and `data/raw/kalshi_trades_2026.parquet` (1.0 GB), are produced by `python scripts/tape_parts.py split` from a full `data/raw/kalshi_trades.parquet`; they are ignored by git. To attach them to the repository on GitHub: create a release with tag `v1.0` on the repository page, drag the two files into the assets box (the limit is 2 GB per file), and publish. `tape_parts.py download --repo OWNER/NAME --tag v1.0` then fetches them.
+The two tape parts, `data/raw/kalshi_trades_2025.parquet` (0.4 GB) and `data/raw/kalshi_trades_2026.parquet` (1.0 GB), are produced by `python scripts/tape_parts.py split` from a full `data/raw/kalshi_trades.parquet`; they are ignored by git. To attach them to the repository on GitHub: create a release with tag `v1.0` on the repository page, drag the two files into the assets box (the limit is 2 GB per file), and publish. `tape_parts.py download --repo Psaikishore/NFL-Closing-Lines --tag v1.0` then fetches them.

@@ -18,3 +18,4 @@ reports/*.log
 reports/*.out
 reports/*.toc
 reports/*.blg
+release_notes.md
