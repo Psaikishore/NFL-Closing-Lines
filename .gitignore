@@ -1,0 +1,20 @@
+# The Kalshi trade tape is distributed as GitHub release assets, not in git (2.4 GB; see README)
+data/raw/kalshi_trades.parquet
+data/raw/kalshi_trades_*.parquet
+data/raw/kalshi_trades/
+release/
+# regenerated caches and logs
+data/processed/line_lattice.npz
+logs/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+# secrets: the Kalshi key is only needed for authenticated endpoints, which this replication does not use
+.env
+*.pem
+# LaTeX build files
+reports/*.aux
+reports/*.log
+reports/*.out
+reports/*.toc
+reports/*.blg

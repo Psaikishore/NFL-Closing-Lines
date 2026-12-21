@@ -1,0 +1,256 @@
+{
+  "error_differences": [
+    {
+      "pair": "rf - elo",
+      "mean_diff": -0.0302,
+      "se_iid": 0.0288,
+      "se_week": 0.0283,
+      "se_season": 0.0318,
+      "se_newey_west_68": 0.0286,
+      "t_season_level": -0.8923,
+      "seasons_first_better": 10,
+      "n_seasons": 16,
+      "n_games": 4363
+    },
+    {
+      "pair": "ridge - elo",
+      "mean_diff": -0.0408,
+      "se_iid": 0.0387,
+      "se_week": 0.0402,
+      "se_season": 0.0342,
+      "se_newey_west_68": 0.0364,
+      "t_season_level": -1.1643,
+      "seasons_first_better": 9,
+      "n_seasons": 16,
+      "n_games": 4363
+    },
+    {
+      "pair": "rf - ridge",
+      "mean_diff": 0.0106,
+      "se_iid": 0.0295,
+      "se_week": 0.0307,
+      "se_season": 0.0221,
+      "se_newey_west_68": 0.0278,
+      "t_season_level": 0.5408,
+      "seasons_first_better": 6,
+      "n_seasons": 16,
+      "n_games": 4363
+    },
+    {
+      "pair": "rf - line",
+      "mean_diff": 0.2977,
+      "se_iid": 0.0432,
+      "se_week": 0.0411,
+      "se_season": 0.0394,
+      "se_newey_west_68": 0.0395,
+      "t_season_level": 7.4851,
+      "seasons_first_better": 1,
+      "n_seasons": 16,
+      "n_games": 4363
+    },
+    {
+      "pair": "ridge - line",
+      "mean_diff": 0.2871,
+      "se_iid": 0.0434,
+      "se_week": 0.0417,
+      "se_season": 0.0381,
+      "se_newey_west_68": 0.0402,
+      "t_season_level": 7.4189,
+      "seasons_first_better": 1,
+      "n_seasons": 16,
+      "n_games": 4363
+    },
+    {
+      "pair": "elo - line",
+      "mean_diff": 0.3279,
+      "se_iid": 0.0453,
+      "se_week": 0.0446,
+      "se_season": 0.0403,
+      "se_newey_west_68": 0.0421,
+      "t_season_level": 8.0446,
+      "seasons_first_better": 1,
+      "n_seasons": 16,
+      "n_games": 4363
+    }
+  ],
+  "win_brier_2016_2025": {
+    "bvn_pooled": 0.22070112951483323,
+    "bvn_foldwise": 0.22075618988449983,
+    "grid_foldwise": 0.22134967768673658,
+    "elo": 0.22197379299109332,
+    "market": 0.21078786355787016,
+    "foldwise_sd_margin_range": [
+      13.4032,
+      13.87
+    ]
+  },
+  "smoothing": {
+    "table": [
+      {
+        "smooth": 0.0,
+        "nonzero_cells": 1065,
+        "zero_reachable_cells": 5335,
+        "mass_added": 0.0,
+        "P_abs_margin_ge_21": 0.16533,
+        "P_abs_margin_ge_28": 0.06859,
+        "P_abs_margin_ge_35": 0.02074,
+        "P_abs_margin_ge_42": 0.00345,
+        "P_total_ge_60": 0.13483,
+        "P_total_ge_70": 0.04066,
+        "P_total_ge_80": 0.00953,
+        "long_home_gt_27.5_price": 0.01948,
+        "long_home_gt_27.5_ES99": 19.47997,
+        "short_home_gt_27.5_price": 0.01948,
+        "short_home_gt_27.5_ES99": 980.52003,
+        "short_over_69.5_price": 0.04066,
+        "short_over_69.5_ES99": 959.33522
+      },
+      {
+        "smooth": 0.02,
+        "nonzero_cells": 2850,
+        "zero_reachable_cells": 3550,
+        "mass_added": 0.01961,
+        "P_abs_margin_ge_21": 0.16508,
+        "P_abs_margin_ge_28": 0.0683,
+        "P_abs_margin_ge_35": 0.02062,
+        "P_abs_margin_ge_42": 0.00344,
+        "P_total_ge_60": 0.13497,
+        "P_total_ge_70": 0.04063,
+        "P_total_ge_80": 0.00949,
+        "long_home_gt_27.5_price": 0.01938,
+        "long_home_gt_27.5_ES99": 19.3785,
+        "short_home_gt_27.5_price": 0.01938,
+        "short_home_gt_27.5_ES99": 980.6215,
+        "short_over_69.5_price": 0.04063,
+        "short_over_69.5_ES99": 959.36787
+      },
+      {
+        "smooth": 0.1,
+        "nonzero_cells": 2850,
+        "zero_reachable_cells": 3550,
+        "mass_added": 0.09091,
+        "P_abs_margin_ge_21": 0.16416,
+        "P_abs_margin_ge_28": 0.06722,
+        "P_abs_margin_ge_35": 0.02018,
+        "P_abs_margin_ge_42": 0.0034,
+        "P_total_ge_60": 0.13549,
+        "P_total_ge_70": 0.04051,
+        "P_total_ge_80": 0.00933,
+        "long_home_gt_27.5_price": 0.01901,
+        "long_home_gt_27.5_ES99": 19.01003,
+        "short_home_gt_27.5_price": 0.01901,
+        "short_home_gt_27.5_ES99": 980.98997,
+        "short_over_69.5_price": 0.04051,
+        "short_over_69.5_ES99": 959.48642
+      }
+    ],
+    "share_of_games_with_unseen_score_pair": {
+      "2020": 0.31226765799256506,
+      "2023": 0.18947368421052632,
+      "2025": 0.22105263157894736
+    }
+  },
+  "fixed_threshold_calibration": [
+    {
+      "threshold": "home wins",
+      "n": 2751,
+      "base_rate": 0.5503,
+      "sd_of_p": 0.1323,
+      "brier": 0.2212,
+      "brier_climatology": 0.2475,
+      "skill_vs_climatology": 0.1061,
+      "reliability_slope": 1.2536
+    },
+    {
+      "threshold": "home by > 3",
+      "n": 2761,
+      "base_rate": 0.4238,
+      "sd_of_p": 0.1314,
+      "brier": 0.2182,
+      "brier_climatology": 0.2442,
+      "skill_vs_climatology": 0.1066,
+      "reliability_slope": 1.2677
+    },
+    {
+      "threshold": "home by > 7",
+      "n": 2761,
+      "base_rate": 0.3028,
+      "sd_of_p": 0.1223,
+      "brier": 0.1915,
+      "brier_climatology": 0.2111,
+      "skill_vs_climatology": 0.0928,
+      "reliability_slope": 1.1812
+    },
+    {
+      "threshold": "away by > 3",
+      "n": 2761,
+      "base_rate": 0.3325,
+      "sd_of_p": 0.1223,
+      "brier": 0.2032,
+      "brier_climatology": 0.2219,
+      "skill_vs_climatology": 0.0843,
+      "reliability_slope": 1.1261
+    },
+    {
+      "threshold": "total > 41",
+      "n": 2761,
+      "base_rate": 0.5954,
+      "sd_of_p": 0.0755,
+      "brier": 0.233,
+      "brier_climatology": 0.2409,
+      "skill_vs_climatology": 0.0328,
+      "reliability_slope": 1.1992
+    },
+    {
+      "threshold": "total > 45",
+      "n": 2761,
+      "base_rate": 0.4813,
+      "sd_of_p": 0.0785,
+      "brier": 0.2406,
+      "brier_climatology": 0.2497,
+      "skill_vs_climatology": 0.0362,
+      "reliability_slope": 1.2354
+    },
+    {
+      "threshold": "total > 48",
+      "n": 2761,
+      "base_rate": 0.3955,
+      "sd_of_p": 0.0773,
+      "brier": 0.2312,
+      "brier_climatology": 0.2391,
+      "skill_vs_climatology": 0.0328,
+      "reliability_slope": 1.1593
+    },
+    {
+      "threshold": "cover (market)",
+      "n": 2696,
+      "base_rate": 0.4926,
+      "sd_of_p": 0.088,
+      "brier": 0.2568,
+      "brier_climatology": 0.2499,
+      "skill_vs_climatology": -0.0275,
+      "reliability_slope": 0.0582
+    },
+    {
+      "threshold": "over (market)",
+      "n": 2738,
+      "base_rate": 0.4898,
+      "sd_of_p": 0.0801,
+      "brier": 0.255,
+      "brier_climatology": 0.2499,
+      "skill_vs_climatology": -0.0202,
+      "reliability_slope": 0.1071
+    }
+  ],
+  "no_weather_refit": {
+    "n_games": 4363,
+    "margin_mae_with": 10.35192218739429,
+    "margin_mae_without": 10.353471587028517,
+    "total_mae_with": 10.662733729993146,
+    "total_mae_without": 10.675510506730399,
+    "home_mae_with": 7.63358332729601,
+    "home_mae_without": 7.643287901708474,
+    "away_mae_with": 7.445689716491295,
+    "away_mae_without": 7.444920662774801
+  }
+}

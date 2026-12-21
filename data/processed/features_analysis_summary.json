@@ -1,0 +1,54 @@
+{
+  "games": 7548,
+  "played": 7384,
+  "unplayed": 164,
+  "columns": 802,
+  "first_season": 1999,
+  "last_season": 2026,
+  "view_features": 527,
+  "checks": {
+    "pass": 17,
+    "warn": 8,
+    "fail": 1
+  },
+  "signal": {
+    "margin": {
+      "tested": 271,
+      "q_below_5pct": 226,
+      "top": "diff_ewm_adj_margin",
+      "top_rho": 0.3711
+    },
+    "margin_vs_spread": {
+      "tested": 271,
+      "q_below_5pct": 0,
+      "top": "diff_l8_drives",
+      "top_rho": -0.0387
+    },
+    "total_pts": {
+      "tested": 271,
+      "q_below_5pct": 191,
+      "top": "avg_ewm_yards_play",
+      "top_rho": 0.2076
+    },
+    "total_vs_line": {
+      "tested": 271,
+      "q_below_5pct": 2,
+      "top": "avg_std_points_against",
+      "top_rho": -0.0541
+    }
+  },
+  "redundancy": {
+    "diff": {
+      "features": 271,
+      "clusters": 169,
+      "components_90": 77,
+      "components_95": 104
+    },
+    "avg": {
+      "features": 271,
+      "clusters": 166,
+      "components_90": 74,
+      "components_95": 102
+    }
+  }
+}

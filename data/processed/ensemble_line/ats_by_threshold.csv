@@ -1,0 +1,37 @@
+model,threshold,n,share_of_games,cover_pct,se_pct
+elo,0.0,4254,1.0,50.63,0.72
+elo,0.5,3675,0.864,50.42,0.78
+elo,1.0,3138,0.738,50.06,0.87
+elo,2.0,2118,0.498,51.42,1.06
+elo,3.0,1385,0.326,51.19,1.35
+line + Elo,0.0,4254,1.0,49.69,0.78
+line + Elo,0.5,1590,0.374,50.63,1.26
+line + Elo,1.0,403,0.095,50.87,2.33
+line + nfelo + open line,0.0,3474,1.0,51.41,0.85
+line + nfelo + open line,0.5,2383,0.686,52.2,1.01
+line + nfelo + open line,1.0,1440,0.415,52.64,1.34
+line + nfelo + open line,2.0,437,0.126,56.52,2.44
+line + nfelo + open line,3.0,109,0.031,55.96,5.27
+line + our forest,0.0,3474,1.0,49.83,0.79
+line + our forest,0.5,1087,0.313,48.48,1.5
+line + our forest,1.0,139,0.04,53.24,4.66
+"residual: ridge, 3 inputs",0.0,3474,1.0,51.78,0.88
+"residual: ridge, 3 inputs",0.5,1908,0.549,52.36,1.17
+"residual: ridge, 3 inputs",1.0,835,0.24,52.93,1.89
+"residual: ridge, 3 inputs",2.0,138,0.04,52.9,4.56
+"residual: ridge, all features",0.0,4254,1.0,49.48,0.77
+"residual: ridge, all features",0.5,701,0.165,50.78,1.94
+"residual: ridge, all features",1.0,49,0.012,46.94,7.42
+"residual: boosting, all features",0.0,4254,1.0,49.48,0.77
+"residual: boosting, all features",0.5,2081,0.489,50.31,1.09
+"residual: boosting, all features",1.0,883,0.208,50.4,1.73
+"residual: boosting, all features",2.0,125,0.029,52.0,4.69
+"residual: forest, all features",0.0,4254,1.0,50.19,0.74
+"residual: forest, all features",0.5,2646,0.622,50.49,0.97
+"residual: forest, all features",1.0,1377,0.324,49.24,1.39
+"residual: forest, all features",2.0,223,0.052,53.81,3.45
+"residual: boosting, everything",0.0,3474,1.0,50.86,0.84
+"residual: boosting, everything",0.5,2240,0.645,51.43,1.01
+"residual: boosting, everything",1.0,1306,0.376,51.84,1.27
+"residual: boosting, everything",2.0,367,0.106,50.68,2.42
+"residual: boosting, everything",3.0,63,0.018,57.14,6.34

@@ -1,0 +1,10 @@
+model,slope,corr,sd_pred_residual,n
+elo,0.052,0.0129,3.216,4363
+line + Elo,0.635,0.0287,0.589,4363
+line + nfelo + open line,0.638,0.066,1.331,3562
+line + our forest,0.294,0.0112,0.488,3562
+"residual: ridge, 3 inputs",0.637,0.0458,0.925,3562
+"residual: ridge, all features",0.644,0.0178,0.36,4363
+"residual: boosting, all features",0.032,0.002,0.845,4363
+"residual: forest, all features",0.309,0.0242,1.023,4363
+"residual: boosting, everything",0.457,0.0431,1.212,3562

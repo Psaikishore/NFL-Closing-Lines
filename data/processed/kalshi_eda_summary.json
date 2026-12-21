@@ -1,0 +1,116 @@
+{
+  "season": 2026,
+  "asof": "2026-09-30",
+  "n_markets": 10364,
+  "n_events_with_markets": 640,
+  "n_games_with_markets": 224,
+  "n_events_total_in_api": 640,
+  "n_events_archived_no_markets": 0,
+  "link_rate": 0.225,
+  "unlinked_events": [
+    "KXNFLGAME-26DEC21NEKC",
+    "KXNFLGAME-26DEC20DETMIN",
+    "KXNFLGAME-26DEC20DENLV",
+    "KXNFLGAME-26DEC20DALLAR",
+    "KXNFLGAME-26DEC20NYJARI",
+    "KXNFLGAME-26DEC20ATLWAS",
+    "KXNFLGAME-26DEC20NOTB",
+    "KXNFLGAME-26DEC20BALPIT",
+    "KXNFLGAME-26DEC20CLENYG",
+    "KXNFLGAME-26DEC20CINCAR"
+  ],
+  "markets_by_kind": {
+    "spread": 5686,
+    "total": 4230,
+    "winner": 448
+  },
+  "strikes_per_event": {
+    "spread": {
+      "mean": 27.3,
+      "min": 24,
+      "max": 35
+    },
+    "total": {
+      "mean": 20.3,
+      "min": 19,
+      "max": 29
+    }
+  },
+  "game_types": {
+    "NaN": 176,
+    "REG": 48
+  },
+  "n_trades": 9731055,
+  "contracts_by_kind": {
+    "spread": 286250997.0,
+    "total": 138406772.0,
+    "winner": 1097257827.0
+  },
+  "trades_by_kind": {
+    "winner": 6563705,
+    "spread": 2132615,
+    "total": 1034735
+  },
+  "date_range": [
+    "2026-07-25",
+    "2026-09-29"
+  ],
+  "in_play_share": {
+    "spread": 0.579,
+    "total": 0.636,
+    "winner": 0.824
+  },
+  "median_contracts_per_game": {
+    "winner": 15185445.0,
+    "spread": 3422098.0,
+    "total": 1497852.0
+  },
+  "kalshi_pregame_scores": {
+    "spread": {
+      "n": 1232,
+      "brier": 0.1874,
+      "logloss": 0.5587
+    },
+    "total": {
+      "n": 912,
+      "brier": 0.1724,
+      "logloss": 0.5151
+    },
+    "winner": {
+      "n": 96,
+      "brier": 0.2324,
+      "logloss": 0.6596
+    }
+  },
+  "yes_return_by_price_bucket": {
+    "(0.0, 0.1]": 0.215,
+    "(0.1, 0.25]": 0.339,
+    "(0.25, 0.5]": -0.08,
+    "(0.5, 0.75]": -0.02,
+    "(0.75, 0.9]": 0.006,
+    "(0.9, 1.0]": -0.025
+  },
+  "winner_vs_book": {
+    "n": 96,
+    "corr": 0.9983,
+    "mean_diff_kalshi_minus_book": 0.0041,
+    "mad": 0.0108,
+    "book_brier": 0.2327,
+    "kalshi_brier": 0.2324,
+    "stern_brier": 0.2286
+  },
+  "winner_overround_mean": 0.0081,
+  "ladder_monotonicity_violations_gt2c": {
+    "spread": 0,
+    "total": 0
+  },
+  "ladder_points": {
+    "spread": 1232,
+    "total": 912
+  },
+  "ladder_vs_normal_mad": {
+    "spread": 0.0231,
+    "total": 0.0134
+  },
+  "inplay_example_event": "KXNFLGAME-26SEP20INDKC"
+}

@@ -1,0 +1,167 @@
+{
+  "moves": {
+    "spread_2015_2025": {
+      "n": 3028,
+      "mean": -0.097,
+      "sd": 1.858,
+      "p_zero": 0.252,
+      "p_abs_ge_1": 0.483,
+      "p_abs_ge_3": 0.106,
+      "excess_kurtosis": 11.09,
+      "q01": -5.5,
+      "q05": -3.0,
+      "q95": 2.5,
+      "q99": 5.0
+    },
+    "spread_2009_2025": {
+      "n": 4630,
+      "mean": -0.15,
+      "sd": 1.786,
+      "p_zero": 0.23,
+      "p_abs_ge_1": 0.51,
+      "p_abs_ge_3": 0.102,
+      "excess_kurtosis": 8.76,
+      "q01": -5.0,
+      "q05": -3.0,
+      "q95": 2.5,
+      "q99": 4.5
+    },
+    "total_2024_2025": {
+      "n": 557,
+      "mean": -0.189,
+      "sd": 1.33,
+      "p_zero": 0.251,
+      "p_abs_ge_1": 0.564,
+      "p_abs_ge_3": 0.05,
+      "excess_kurtosis": 3.0,
+      "q01": -4.0,
+      "q05": -2.5,
+      "q95": 2.0,
+      "q99": 2.7199999999999704
+    },
+    "corr_spread_total_2024_2025": 0.082,
+    "corr_abs_moves_2024_2025": 0.17,
+    "sd_spread_by_abs_open_line": {
+      "0-2.5": 2.118,
+      "3-5.5": 1.629,
+      "6-8.5": 1.948,
+      "9+": 1.778
+    }
+  },
+  "greeks_example": {
+    "line": {
+      "spread": 3.0,
+      "total": 44.5
+    },
+    "winner_home": {
+      "price": 0.57997,
+      "delta_spread": 0.02706,
+      "delta_total": -0.00038,
+      "gamma_spread": -0.00043
+    },
+    "max_abs_delta_spread_strike": 3.5,
+    "max_delta_spread_cents_per_point": 2.75,
+    "normal_max_delta_cents_per_point": 3.13,
+    "max_abs_cross_delta_total_on_spread_contracts_cents": 0.139,
+    "total_atm_delta_cents_per_point": 2.89
+  },
+  "var_example": {
+    "line": {
+      "spread": 3.0,
+      "total": 44.5
+    },
+    "n_scenarios": 3028,
+    "positions": [
+      {
+        "position": "long 1,000 home winner",
+        "value": 580.0,
+        "delta_spread_$": 27.1,
+        "delta_total_$": -0.4,
+        "VaR95": 82.5,
+        "ES95": 126.3,
+        "VaR99": 151.9,
+        "ES99": 225.5,
+        "VaR99_joint_2024_25": 102.5,
+        "deltaNormal_VaR95": 82.7,
+        "deltaNormal_VaR99": 117.0,
+        "settlement_VaR95": 580.0,
+        "settlement_VaR99": 580.0
+      },
+      {
+        "position": "long 1,000 home wins by > 2.5",
+        "value": 533.5,
+        "delta_spread_$": 27.4,
+        "delta_total_$": -0.5,
+        "VaR95": 82.6,
+        "ES95": 126.9,
+        "VaR99": 150.3,
+        "ES99": 219.8,
+        "VaR99_joint_2024_25": 102.3,
+        "deltaNormal_VaR95": 83.9,
+        "deltaNormal_VaR99": 118.6,
+        "settlement_VaR95": 533.5,
+        "settlement_VaR99": 533.5
+      },
+      {
+        "position": "long 1,000 over 44.5",
+        "value": 471.2,
+        "delta_spread_$": -0.5,
+        "delta_total_$": 28.9,
+        "VaR95": 72.7,
+        "ES95": 102.2,
+        "VaR99": 116.2,
+        "ES99": 158.2,
+        "VaR99_joint_2024_25": 116.8,
+        "deltaNormal_VaR95": 63.1,
+        "deltaNormal_VaR99": 89.2,
+        "settlement_VaR95": 471.2,
+        "settlement_VaR99": 471.2
+      },
+      {
+        "position": "key-number pin: long home > 2.5, short home > 3.5 (1,000 each)",
+        "value": 77.8,
+        "delta_spread_$": -0.0,
+        "delta_total_$": 0.9,
+        "VaR95": 3.8,
+        "ES95": 7.2,
+        "VaR99": 8.0,
+        "ES99": 16.1,
+        "VaR99_joint_2024_25": 6.4,
+        "deltaNormal_VaR95": 1.9,
+        "deltaNormal_VaR99": 2.7,
+        "settlement_VaR95": 77.8,
+        "settlement_VaR99": 77.8
+      },
+      {
+        "position": "market-maker inventory: short 500 of each home strike 0.5-13.5",
+        "value": -2628.1,
+        "delta_spread_$": -178.4,
+        "delta_total_$": 4.8,
+        "VaR95": 462.9,
+        "ES95": 726.6,
+        "VaR99": 913.5,
+        "ES99": 1178.7,
+        "VaR99_joint_2024_25": 802.1,
+        "deltaNormal_VaR95": 545.6,
+        "deltaNormal_VaR99": 771.5,
+        "settlement_VaR95": 4371.9,
+        "settlement_VaR99": 4371.9
+      },
+      {
+        "position": "mixed: long 1,000 home winner, short 1,000 over",
+        "value": 108.7,
+        "delta_spread_$": 27.6,
+        "delta_total_$": -29.3,
+        "VaR95": 98.7,
+        "ES95": 139.5,
+        "VaR99": 168.4,
+        "ES99": 235.0,
+        "VaR99_joint_2024_25": 112.8,
+        "deltaNormal_VaR95": 106.7,
+        "deltaNormal_VaR99": 150.9,
+        "settlement_VaR95": 1108.7,
+        "settlement_VaR99": 1108.7
+      }
+    ]
+  }
+}

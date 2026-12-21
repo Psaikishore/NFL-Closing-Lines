@@ -1,0 +1,6 @@
+,home,away,margin,total
+league average,8.094,7.905,11.178,11.023
+Elo,,,10.382,
+ridge (multi-output),7.618,7.401,10.341,10.631
+random forest (multi-output),7.634,7.446,10.352,10.663
+closing line,,,10.054,10.471

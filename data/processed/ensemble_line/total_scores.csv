@@ -1,0 +1,5 @@
+model,n,seasons,mae,mae_line,diff,se_week,se_season,seasons_better,n_seasons,ats_picks,ats_cover_pct,ats_se_pct,mean_abs_disagreement
+total line,4363,2010-2025,10.471,10.471,0.0,0.0,0.0,0,16,0,,,0.0
+"residual: ridge, all features",4363,2010-2025,10.486,10.471,0.014,0.016,0.015,6,16,4318,50.83,0.78,0.858
+"residual: boosting, all features",4363,2010-2025,10.488,10.471,0.017,0.018,0.022,6,16,4318,50.53,0.74,1.053
+residual: boosting + our forest,3562,2013-2025,10.522,10.505,0.017,0.023,0.014,5,13,3527,51.03,0.9,1.042

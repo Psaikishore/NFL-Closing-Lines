@@ -1,0 +1,8 @@
+model,n_features,mae,minus_line,se,cover_pct,roi_pct
+closing line,0,10.054,0.0,0.0,,
+"residual: ridge, all features",760,10.065,0.011,0.006,49.48,-5.53
+"residual: ridge, decorrelated features",555,10.069,0.015,0.007,49.25,-5.98
+"residual: ridge, top-30 per window",30,10.144,0.09,0.022,49.51,-5.49
+"residual: boosting, all features",760,10.091,0.037,0.013,49.48,-5.53
+"residual: boosting, decorrelated features",555,10.094,0.04,0.012,49.06,-6.34
+"residual: boosting, top-30 per window",30,10.116,0.062,0.02,50.31,-3.96

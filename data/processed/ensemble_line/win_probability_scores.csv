@@ -1,0 +1,7 @@
+source,brier,logloss,winner_pct,n,brier_diff_vs_moneyline,se_week
+de-vigged moneyline,0.2108,0.609,66.56,2760,0.0,0.0
+normal on the line,0.2113,0.6103,66.34,2760,0.00047,0.00043
+"normal on residual: ridge, 3 inputs",0.2115,0.6107,66.34,2760,0.00073,0.00062
+"normal on residual: boosting, all features",0.2111,0.6099,66.3,2760,0.0003,0.00049
+"normal on residual ridge, all features",0.2109,0.6095,66.34,2760,0.00016,0.00039
+"logistic blend: moneyline + residual: ridge, 3 inputs",0.2115,0.6103,66.2,2760,0.00071,0.00088

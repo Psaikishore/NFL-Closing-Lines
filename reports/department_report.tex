@@ -1,0 +1,426 @@
+% Department report. Compile: pdflatex department_report; bibtex department_report; pdflatex department_report; pdflatex department_report
+% Every number is taken from a file in data/processed/ or a figure in reports/figures/; the script that produces it is named in a comment above each table.
+% Compiled figures are read from figures/; every script named below lives in ../scripts and writes to ../data/processed.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\clubpenalty=10000 \widowpenalty=10000
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.7}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+
+\title{Can a Model Beat the Line?\\[4pt]\large Forecasting NFL games against the opening and closing point spread}
+\author{Sai Kishore Pachigolla\\ \small Department of Finance and Risk Engineering, NYU Tandon School of Engineering\\ \small Advisor: Prof.\ Dennis Shasha, Courant Institute}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Sportsbooks publish a point spread for every NFL game, and prediction markets such as Kalshi trade contracts whose prices track it. This report asks whether a statistical model built from public data can forecast games better than that line. We built a table of 759 pre-game features for 7,548 games from 1999 to 2026, covering team efficiency from play-by-play data, ratings, the starting quarterback, injuries, rest and weather, and checked it for leakage. On this table we trained a two-output random forest and a ridge regression, and compared them with two rating systems, Elo and the public nfelo rating, and with stacks of all of these, always training on past seasons and testing on the next one. Against the closing line, no model we tried is better. Every model sits 0.1 to 0.3 points of mean absolute error behind the close, a model given the closing line as an input does not improve on it, and the model's probability that a team covers the spread is slightly worse than a coin flip. Against the opening line there is a small, qualified advantage. The closing line sits about halfway between the opener and a simple two-rating signal, so a model that knows the opening line can predict part of the move that follows. Betting the signal's side of the opener would have covered 53.3\% of 3,480 games over 2013--2025, which cannot be told apart from the 52.4\% needed to break even, and 58.7\% of the 516 games where the signal disagreed with the opener by more than two points, which can. The signal leans on a public rating whose history is recomputed in hindsight, and the thresholds were chosen after seeing the data, so we present the second result with care. We describe the evidence for both answers and the checks behind them.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Every NFL game has a point spread. A point spread is a handicap the sportsbook attaches to a game. If Cleveland is listed at $-2.5$, Cleveland is the favourite, and a bet on Cleveland wins only if Cleveland wins by 3 or more; a bet on the other side wins if Cleveland wins by 2 or fewer, or loses. The side that beats the handicap is said to \emph{cover}. A few sportsbooks post the first spread about a week before kickoff; this is the \emph{opening line}. The number moves as bets arrive and news comes out, and the number at kickoff is the \emph{closing line}. The sportsbook also quotes a \emph{total}, the combined score of both teams that a bet is placed over or under, and a \emph{moneyline}, which is odds on a team simply winning.
+
+The same games trade on Kalshi, a regulated prediction market, as contracts that pay \$1 if a team wins, or wins by more than a given margin, or if the two teams score more than a given total. We checked that the two venues agree for the winner contract: on the 48 games of the first three weeks of 2026, the Kalshi price of a team winning an hour before kickoff and the probability implied by the sportsbook moneyline have a correlation of 0.998 and differ by 1.1 percentage points on average. So beating the sportsbook spread and beating the Kalshi price are, for our purposes, the same task, and we treat the sportsbook line as the market price throughout.
+
+The question of this report is whether a model built from public data can beat that line. We ask it twice. The first version is against the closing line, which is the hardest test, because the close contains everything bettors and books have learned during the week. The second is against the opening line, which is posted earlier, when the book accepts only small bets, and may not contain all of that yet. The published record on the first version, reviewed in Section~\ref{sec:lit}, is forty years of models at or behind the bookmaker, but those studies use small feature sets and older methods, and we wanted to repeat the test with a large feature table, modern learners and a strict out-of-sample design. The second version is less studied, and there we find a small, qualified advantage.
+
+Some betting terms are used throughout. Bets on the spread are usually priced at $-110$, meaning a bettor risks \$1.10 to win \$1, so 52.4\% of bets must win to break even and a coin flip loses 4.5 cents per dollar. The 10\% that the book keeps is called the \emph{vig}. A \emph{flat bet} stakes the same amount every time, and one stake is a \emph{unit}. A game whose final margin lands exactly on the spread is a \emph{push} and the stake is returned. A \emph{pick'em} is a game with a spread near zero. Removing the vig from a set of odds to get probabilities that sum to one is called \emph{de-vigging}. Professional bettors who move lines are called \emph{sharp}. And a bettor's \emph{closing-line value} is how far the line moved in their favour after they bet; it is how professionals judge a bet, because single results are too noisy.
+
+Section~\ref{sec:lit} surveys the literature we drew on. Section~\ref{sec:data} describes the data and the feature table. Section~\ref{sec:risk} explains why the line, rather than some other quantity, is the right thing to try to beat. Section~\ref{sec:centre} tests our models against the closing line and Section~\ref{sec:line} against the opening line. Section~\ref{sec:future} sets out the work that follows, and Section~\ref{sec:conc} collects what we learned. All code is in a shared Python repository, and every table in this report is produced by a script named in the source.
+
+\section{Literature}\label{sec:lit}
+
+\paragraph{Predicting NFL games.} Since Harville~\cite{harville1980} fitted a linear model to score differences and obtained a mean absolute error on the margin of victory of 10.68 points, against 10.49 for the bookmaker's spread, every published model whose results we could verify has landed at or behind the bookmaker. Those two numbers set the scale for everything that follows: a good forecast of an NFL margin is off by about ten points. Glickman and Stern~\cite{glickmanstern1998} let each team's strength drift in a state-space model and matched the Las Vegas line; their handbook chapter~\cite{glickmanstern2017} recommends entering each covariate as the difference and the average of the two teams' values, which spans the same information as the home, away and difference columns we use. FiveThirtyEight's Elo~\cite{fivethirtyeightelo} is the practical version: one number per team, updated from the margin of victory, with adjustments for home field, rest and the quarterback. Baker and McHale~\cite{bakermchale2013} forecast both teams' exact scores and also perform about as well as the bookmaker. Boulier and Stekler~\cite{boulierstekler2003} and Song, Boulier and Stekler~\cite{songboulierstekler2007} compared models, experts and the betting market and found the market most accurate. Lopez, Matthews and Baumer~\cite{lopez2018} go the other way and use moneylines as the best available measure of team strength. Yurko, Ventura and Horowitz~\cite{yurko2019} defined expected points added per play (EPA), which measures how much a play changed the number of points a team can expect to score on its current possession; it is the efficiency measure behind most of our features. A recent review of machine-learning studies~\cite{mlreview2024} reports winner accuracies of 70 to 95 percent; where the methods are described, these come from using statistics of the game being predicted, which are not known before kickoff, or from test sets of a few hundred games. The closing line picks the winner 66.3\% of the time in our data, and we could not verify any out-of-sample pre-game accuracy much above that.
+
+\paragraph{The shape of the score distribution.} Stern~\cite{stern1991} showed that the margin minus the spread is roughly normal with a standard deviation near 14 points, which is the standard way to turn a spread into a win probability. Stern~\cite{stern1994} and Polson and Stern~\cite{polsonstern2015} extend this to the progress of a game. In soccer, Dixon and Coles~\cite{dixoncoles1997} model scores as correlated Poisson counts, and Divos et al.~\cite{divos2018} price in-play bets from such a model. We use these as the starting point for Section~\ref{sec:risk}, where we argue that the spread is the part of a game's distribution that is hard to forecast and the shape around it is not.
+
+\paragraph{The line as a forecast and as a price.} Levitt~\cite{levitt2004} showed from bettor-level data that bookmakers do not balance their books but set prices as skilled forecasts that exploit bettor biases. Zuber, Gandar and Bowers~\cite{zuber1985} and Gray and Gray~\cite{graygray1997} found only small, unstable inefficiencies in the NFL spread; Sauer~\cite{sauer1998} reviews the field. Shin~\cite{shin1993} and Wolfers and Zitzewitz~\cite{wolferszitzewitz2006} show how to read probabilities from odds and from prediction-market prices, which we need to compare moneylines with Kalshi prices. Kain and Logan~\cite{kain2014} find that the spread predicts the margin well while the total predicts the points badly, as a price set against public demand would; Paul and Weinbach~\cite{paulweinbach2007} find that betting against the side most of the public bets on earns a little before the vig. Published claims of beating the bookmaker with a model do not survive inspection. Kaunitz et al.~\cite{kaunitz2017} exploited one careless book that soon limited them; Hubáček et al.~\cite{hubacek2019} need portfolio-sized stakes; Walsh and Joshi~\cite{walsh2024} test one season; and the headline figure of Szalkowski and Nelson~\cite{szalkowski2012} could not be reproduced from the paper's own tables. Wunderlich and Memmert~\cite{wunderlich2020} explain why a betting return over a few thousand bets is weak evidence of skill, a point we come back to in Section~\ref{sec:line}.
+
+\paragraph{How the line moves.} Gandar et al.~\cite{gandar1998}, in the NBA, and Dare et al.~\cite{dare2005}, in college football, show that the move from the opening to the closing line carries information and that the close is the better forecast. Dare, Dennis and Paul~\cite{dare2015} find that NBA opening-line errors from player absences are gone by the close. Krieger and Fodor~\cite{krieger2013} show that in college basketball, when the line moved more than three points, the side the line moved toward beat the opening spread 70 percent of the time but beat the closing spread only 48 percent of the time: the move had taken the value out. Moskowitz~\cite{moskowitz2021} finds across four sports that the final margin lands on average about halfway between the opening and the closing line. Simon~\cite{simon2024} uses ten-minute line paths to show that books overshoot and correct, each in its own way. Birge et al.~\cite{birge2021} show that a bookmaker should wait until bets on one side build up past a threshold before moving the line, because moving on every bet would let a bettor push the line with small bets and then bet the other side; this is why lines move in half-point steps and only after enough money arrives. Franck, Verbeek and N\"uesch~\cite{franck2010,franck2013} show that a betting exchange is more accurate than any bookmaker and that the gap can be arbitraged until the bookmaker notices.
+
+\section{Data}\label{sec:data}
+
+\subsection{NFL results, lines and play-by-play}
+
+Results, play-by-play, rosters, injury reports and closing lines come from the public nflverse project~\cite{nflverse}: 7,548 games from 1999 through the full 2026 schedule, of which 7,469 had been played by week 13 of 2026, with the closing spread and closing total for every game, each a consensus across major sportsbooks, and closing moneylines from 2007. Opening spreads, which nflverse does not carry, come from the nfelo project's public game file~\cite{nfelo} from 2009, together with nfelo's own rating. nfelo does not document which sportsbook's opening number it records or at what time; we treat it as representative of the first widely posted line. All of this data is free.
+
+The nfelo file behind the historical results was downloaded on 20 October 2026. A second copy downloaded on 21 December 2026 is used only for the 2026 record in Section~\ref{sec:line}. Between the two downloads, nfelo's stored ratings changed in every one of the 4,630 games from 2009 to 2025, by 0.24 points of spread on average and up to 1.5, while the recorded opening lines did not change (nine closing lines from week 7 of 2026 were corrected). This is what we mean below when we say that nfelo's history is \emph{back-computed}: nfelo re-runs its current model over all past seasons each time it is updated, so the stored rating for a 2015 game reflects choices made in 2026.
+
+\subsection{The pre-game feature table}
+
+From the play-by-play we built one row per game, written from the home team's side so that the margin is home score minus away score, with 802 columns (Table~\ref{tab:features}). Twenty offensive and twenty defensive efficiency statistics are computed for each team and game, then rolled over five windows: the last 4 games, the last 8, an exponentially weighted average, the season to date, and the previous season. Each enters as the home value, the away value and their difference, which gives 600 team-form columns, plus four related summary columns. Ratings are computed from results alone: a pre-game Elo rating (described in Section~\ref{sec:centre}) and two scoring-margin averages, one exponentially weighted and one adjusted for the strength of opponents. Where a statistic did not exist yet, the cell is left missing rather than filled with zero: completion percentage over expected begins in 2006, injury reports in 2009, snap counts in 2013.
+
+% reports/features.md; data/processed/features/games_features.parquet; column selection as in scripts/model_rf.py
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{p{2.2cm}rp{8.6cm}p{1.6cm}}
+\toprule
+\textbf{Group} & \textbf{Cols} & \textbf{Content} & \textbf{First season} \\
+\midrule
+Team form & 604 & EPA per play, success rate, pass and rush splits, explosive-play rate, yards per play, completion percentage over expected, turnovers, sacks, third-down rate, points per drive, neutral-script EPA; five windows; home, away, difference & 1999 \\
+Ratings & 68 & Pre-game Elo, exponentially weighted margin, opponent-adjusted margin & 1999 \\
+Quarterback & 23 & The scheduled starter's weighted EPA per dropback, completion over expected, sack and interception rates, career dropbacks, starter-change flag & 1999 \\
+Injuries & 44 & Players Out or Doubtful, and Questionable, by position group; snap share of players now out & 2009 \\
+Situational & 31 & Rest, bye, short week, primetime, dome, surface, temperature, wind, divisional, playoff & 1999 \\
+Market & 10 & Closing spread, total and moneylines; kept for benchmarking, never used as a feature & 1999 \\
+Targets & 5 & Home score, away score, margin, total, home win & 1999 \\
+Identifiers & 17 & Game id, date, teams, stadium, coaches, referee, quarterback names & 1999 \\
+\bottomrule
+\end{tabular}
+\caption{The pre-game feature table: 7,548 games, 1999--2026, 802 columns. The models use the 759 numeric columns that are not market data, targets or identifiers; the other eleven are the season and week numbers, the two raw Elo ratings (duplicated by their difference) and seven text fields such as roof type and surface that enter through numeric flags. Season, week and kickoff time are counted as situational here; the feature dictionary in the repository lists them as identifiers. Football terms: success rate is the share of plays that gained enough yards for the situation; an explosive play is a long gain; a dropback is a passing play by the quarterback; a drive is one team's possession of the ball; a sack is the quarterback being tackled before passing; an interception is a pass caught by the defence, and a turnover is an interception or a lost fumble; completion percentage over expected compares a passer's completion rate with what the difficulty of the throws predicts; neutral-script means plays made while the game was still close; a snap is one play, and snap share is the share of plays a player was on the field; Out, Doubtful and Questionable are the three official injury statuses in order of severity; a bye is a week without a game; primetime is the evening television slot; divisional means the two teams are in the same division; a dome is an indoor stadium.}
+\label{tab:features}
+\end{table}
+
+Every feature is computed from information dated before kickoff: rolling statistics are shifted by one game, Elo is the value before the game's update, and injury counts come from the report filed before the game. Three checks guard this. The first is a perturbation test. We pick a game, multiply its play statistics by ten and add thirty points to its score, and rebuild the whole table. The game's own row must not change, because none of its features may use its own result, while later rows for both teams must change. We ran this on six randomly chosen 2018 games and all passed. The check covers each team's own 233 rolling statistics, before they are split into home, away and difference columns, and its pre-game Elo. The second is a correlation scan that flags any column correlated above 0.6 with a target. It caught two post-game fields in the nflverse schedule, \texttt{result} and \texttt{total}, which a first forest had used to reach a margin error of 2.4 points, a quarter of what Harville and the bookmaker achieve and only possible if the model can see the result. The scan catches only gross leaks of this kind; the perturbation test is the real guard. The third check uses the time stamps on the injury reports: of 90,735 report rows matched to games, 26 were edited after kickoff, touching eight of the 4,622 games that have an injury report, and the typical report is filed two days before the game. The 2009 and 2025 rows carry no timestamp and cannot be checked. The forecast time is kickoff, the instant at which the closing line is also taken. Weather enters as the conditions recorded at the game rather than a forecast; refitting the main model without the four weather columns changes its margin error by less than 0.002 points and its total error by 0.013.
+
+\subsection{Kalshi}
+
+Kalshi lists a winner, a spread and a total contract on every NFL game, each paying \$1 if its event happens, trading in a central order book at prices between 1 and 99 cents. Through its public API we pulled the complete tape of NFL trades from the first 2025 listing to 9 December 2026: 26,608 markets, 61 million trades and 14 billion contracts, counted from the raw trade files. Most of that volume is traded during the games. Here we use the pre-kickoff prices for two things. The first is the agreement with the sportsbook quoted in the introduction, measured on 96 team-markets in the first three weeks of 2026. On those markets the two sides of a game sum to 1.008 on Kalshi, a margin of 0.8\%, against an average overround of 3.1\% in the nflverse closing moneylines over 2015--2026, where the overround is the amount by which the implied probabilities of the two sides exceed one. The exchange price is therefore a cleaner probability than the moneyline. The second use is a small live check of the models in Section~\ref{sec:centre}. We also grouped the 2026 spread and total contracts by their price an hour before kickoff and checked that, in each price group, the share that paid out matched the price. It did, within about two standard errors, in every group except the spread contracts priced between 10 and 20 cents, which paid out 21\% of the time on 309 contracts. On this evidence the market's prices are well calibrated.
+
+\subsection{How models are evaluated}
+
+Every model is evaluated walk-forward by season. For each test season $t$ from 2010 to 2025 the model is fitted on all seasons from 1999 up to $t-1$ and scored on season $t$, so it is refit sixteen times on an expanding window, the first time on 1999--2009. This gives 4,363 test games. Games within a season are related through the teams, so a random split would flatter any model. Missing features are filled with the training-set median, and the ridge penalty is chosen by cross-validation inside each training set. Where a quantity needs its own history, such as the standard deviation of a model's residuals, it is estimated on the out-of-sample predictions of the seasons before $t$ only; the probability tests therefore start in 2016, so that six seasons of out-of-sample residuals exist. Differences between forecasts are paired game by game, and their standard errors are clustered by season-week, treating the games played in one week as one cluster.
+
+Each test uses the longest window its inputs allow, which is why the game counts differ between tables. Our own models are tested from 2010 because they need ten training seasons. Anything that uses nfelo or the opening line starts in 2013, because the stacking weights and the opening-line signal need the four seasons of nfelo and opening lines from 2009 to 2012 to be fitted before the first test season; these tests cover 3,562 games. The probability tests start in 2016. Opening totals are recorded only from 2024.
+
+\section{Why the line is the thing to beat}\label{sec:risk}
+
+Before testing models against the line, it is worth saying why the line, rather than some other quantity, is the right target. The argument has three steps.
+
+\subsection{Price, probability and risk are one number}
+
+A contract bought at price $p$ in quantity $q$ pays $q(1-p)$ if the event occurs and loses $qp$ otherwise. If the probability of the event is $\pi$, the loss $L$ equals $qp$ with probability $1-\pi$ and $-q(1-p)$ with probability $\pi$, so value at risk at level $\alpha$ is
+\[
+\mathrm{VaR}_\alpha = \begin{cases} qp & \alpha > \pi,\\ -q(1-p) & \alpha \le \pi.\end{cases}
+\]
+In words, the loss at level $\alpha$ is the whole stake whenever the chance of losing, $1-\pi$, exceeds $1-\alpha$. Take 1,000 contracts bought at 58 cents on a team with a 58\% chance of winning. The 95\% VaR is the whole \$580, because the losing state has probability 42\%, far more than 5\%. This needs no distributional assumption or simulation: the whole risk of the position is one number, $\pi$, and that number is also the contract's fair price. So for these contracts, pricing and risk measurement are the same calculation, and the quality of a risk model is the quality of its probabilities.
+
+We keep two probabilities apart throughout. The market price $p$ is what the order book or the sportsbook shows. The model probability $\pi$ is our estimate. They coincide only if the market has absorbed all public information. Levitt~\cite{levitt2004} shows that sportsbooks shade some prices away from their own probabilities to exploit bettor biases, but the shading is small, and it does not show up as a bias in the closing spread over our sample: the mean of the margin minus the closing spread is 0.03 points, with a standard error of 0.23, on 3,076 games (Section~\ref{sec:shape}). The market price is therefore used in two roles only: as the benchmark any model is compared with, and as the mark at which a position is valued before settlement. Whether a model probability is any good is judged against results.
+
+\subsection{A game's distribution is a centre and a shape}\label{sec:shape}
+
+Every contract on a game is a region of the final-score grid. With $h$ and $a$ the home and away scores, the winner contract pays when $h-a>0$, a spread contract at strike $k$ when $h-a>k$, and a total contract when $h+a>k$. The sportsbook's ``Cleveland $-2.5$'' with Cleveland at home is the strike $k=2.5$. One probability table $p(h,a)$ prices all of them by summing cells. That table has two parts: where it is centred, which is the expected margin and expected total, and its shape around the centre.
+
+The shape has a known structure (Figure~\ref{fig:keynumbers}). NFL teams score mostly in two sizes, 3 points for a field goal and 7 for a touchdown with the kick, so final margins pile up on the sums and differences of those two numbers. On 3,076 games from 2015 to 2026 the absolute margin lands exactly on 3 in 14.8\% of games and on 7 in 8.7\%, which is 2.9 and 1.9 times what a normal distribution centred on the spread, with Stern's standard deviation of 13.86, implies; margins of 6 and 14 are 1.5 times as common as that normal implies. Bettors call these the \emph{key numbers}; they also count 4 and 10, but in this sample those two are not over-represented (0.9 and 1.1 times the normal rate). Margin and total are nearly uncorrelated (0.03) but always share parity, since they are the difference and the sum of the same two integers. The closing spread is an unbiased forecast of the margin, with a mean error of 0.03 points and a residual standard deviation of 12.7 points, below Stern's 13.86 from the 1980s. The key numbers have been a feature of the sport since Stern wrote, so the shape can be taken from history. The centre is the part that has to be forecast for each game, and the sportsbook line is a forecast of exactly that. The difference between the two matters for pricing because two spread contracts a point apart, say ``wins by more than 2.5'' and ``wins by more than 3.5'', differ only by the games that land exactly on 3.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{nfl_abs_margin.png}
+\caption{Share of games by absolute margin of victory, 2015--2026, 3,076 games. Orange bars are the margins 3, 6, 7 and 14, each at least 1.5 times as common as a normal distribution centred on the spread with Stern's standard deviation of 13.86 implies; blue bars are all other margins. That normal would put 5.1\% of games on a margin of 3; the data put 14.8\%.}
+\label{fig:keynumbers}
+\end{figure}
+
+\subsection{How much the centre matters}
+
+We tested how much the centre matters on one game against a live order book: Pittsburgh at Cleveland, 1 October 2026, with 46 Kalshi contracts quoted at a bid-ask gap of one to two cents and the sportsbook line at Cleveland $-2.5$, total 38.5. We priced every contract three ways: from the historical score table as it stands; from a normal distribution centred on the book line with standard deviation 12.7 for the margin and 13.2 for the total; and from the historical table reweighted so that its mean margin and total match the book line (Table~\ref{tab:toy}). The reweighting is exponential tilting: each cell's probability is multiplied by a factor that rises or falls with the margin and the total, with the two rates chosen so the means match.
+
+% scripts/toy_score_model.py; data/processed/toy_summary_PITCLE.json
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{All 46} & \textbf{Winner} & \textbf{Spread strikes} & \textbf{Total strikes} \\
+\midrule
+Historical table, not repositioned & 11.2 & 12.5 & 8.7 & 14.3 \\
+Normal distribution centred on the book line & 1.9 & 0.3 & 2.3 & 1.5 \\
+Historical table repositioned to the book line & 1.5 & 0.1 & 2.0 & 1.1 \\
+\bottomrule
+\end{tabular}
+\caption{Mean absolute error in cents between the model price and the Kalshi mid, the midpoint of the best bid and ask, for Pittsburgh at Cleveland, 46 contracts.}
+\label{tab:toy}
+\end{table}
+
+Moving the table to the book line removes 86\% of the pricing error and prices the winner contract to a tenth of a cent. On this one game the repositioned table is 1.5 cents from the Kalshi mid on average, and 32 of the 46 prices fall outside the one-to-two-cent bid-ask, so the shape is close but not exact. A single game cannot establish this. What it shows is the order of magnitude: almost all of the value in pricing a game is in knowing its centre, and the sportsbook line is a very good centre. The question for the rest of the report is whether we can produce a better one.
+
+\section{Against the closing line}\label{sec:centre}
+
+\subsection{Elo, nfelo and our models}
+
+Two rating systems recur throughout. Elo is the simplest credible forecast: each team carries a number, a win moves points from loser to winner in proportion to the surprise and the margin, ratings regress a third of the way to the mean between seasons, and the home team gets a fixed allowance. The rating gap divided by 25 is a spread, and $1/(1+10^{-\text{gap}/400})$ is a win probability. Our version follows the FiveThirtyEight recipe without its rest and quarterback adjustments, and uses nothing but scores and dates. nfelo~\cite{nfelo} is a public Elo variant that adds a starting-quarterback adjustment and starts each season from the sportsbooks' pre-season odds on how many games each team will win; its game file also carries the opening and closing spreads back to 2009. We use its ``base'' rating, which is not pulled toward the market during the season. Its history is back-computed, as described in Section~\ref{sec:data}, so it may be better in hindsight than it was at the time, and we note where this matters.
+
+Our own models are a two-output ridge regression and a two-output random forest, both predicting the home and away score jointly from the 759 features. A ridge regression is a linear regression with a penalty that shrinks the coefficients toward zero. A random forest averages many decision trees, each fitted to a random sample of games and features; ours has 500 trees, at least 20 games per leaf and 30\% of features per split, with no tuning. Gradient boosting, which appears later as a comparison, fits small trees one after another, each to the errors of the ones before. The floor is a league-average forecast, which predicts every game to end at the average home and away scores of past seasons, and Elo. The closing line is the benchmark.
+
+\subsection{Point accuracy}
+
+% scripts/model_rf.py, scripts/forecast_checks.py; data/processed/model_rf_summary.json, forecast_checks.json
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model} & \textbf{Home} & \textbf{Away} & \textbf{Margin} & \textbf{Total} & \textbf{Winner right} & \textbf{Margin minus line} \\
+\midrule
+League average & 8.09 & 7.90 & 11.18 & 11.02 & & \\
+Elo & & & 10.38 & & 64.5\% & $+0.33 \pm 0.04$ \\
+Two-output ridge & 7.62 & 7.40 & 10.34 & 10.63 & 64.6\% & $+0.29 \pm 0.04$ \\
+Two-output random forest & 7.63 & 7.45 & 10.35 & 10.66 & 64.7\% & $+0.30 \pm 0.04$ \\
+Closing line & & & \textbf{10.05} & \textbf{10.47} & 66.3\% & \\
+\bottomrule
+\end{tabular}
+\caption{Mean absolute error in points, walk-forward 2010--2025, 4,363 games. Winner right: share of games where the model's favourite won. Margin minus line: the model's margin error minus the closing line's, paired by game, with a week-clustered standard error. Elo predicts only the margin, so its score and total cells are blank. The closing line is better in 15 of 16 seasons; on the 2013--2025 sample of Tables~\ref{tab:ensemble} and~\ref{tab:given_line} its margin error is 9.92.}
+\label{tab:mae}
+\end{table}
+
+The forest explains 10.8\% of the variance of the home score and 9.3\% of the away score out of sample. These are in line with the literature, where the best models explain about a tenth of the variance of a single game's score; the rest is noise. The forest and the ridge differ by $0.01 \pm 0.03$ points on the margin, and both are 0.03 to 0.04 points better than Elo, which is about one standard error and shows up in only 9 or 10 of 16 seasons. The gap to the closing line is 0.3 points, which is seven standard errors, and it holds in 15 of 16 seasons (Figure~\ref{fig:mae_season}). When the forest's predicted margin is compared with the closing spread and we take the side it favours, that side covers 49.9\% of the time, with a standard error of 0.8 points, which is the coin flip an efficient line implies.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{rf_mae_by_season.png}
+\caption{Margin error by test season. All methods share the hard and easy seasons. The closing line is lowest in 15 of 16 seasons; the exception is 2014, where all four are within 0.11 points.}
+\label{fig:mae_season}
+\end{figure}
+
+It is worth looking at what the forest uses (Figure~\ref{fig:importance}). Averaged over sixteen fits, the five most important features are all team-strength summaries built from results: the home-minus-away difference in the opponent-adjusted weighted margin, the weighted margin itself, and the Elo difference, Elo win probability and Elo spread. The first play-by-play feature is yards per play, and the first quarterback feature, the starter's success rate, is seventh. No injury, rest or weather feature appears in the top 25. Impurity importance favours continuous features and is only a rough guide, but the picture is clear: most of what the model knows is how good each team has been, which is what Elo knows too, and the efficiency and quarterback features refine it only at the margin. Of the 271 home-minus-away difference features, 226 are correlated with the final margin at a 5\% false-discovery rate, the strongest being the opponent-adjusted margin difference at 0.37. Once the closing spread is subtracted from the margin, none is, and the strongest correlation is $-0.04$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{rf_importance.png}
+\caption{Top 25 features by mean impurity importance over the sixteen walk-forward fits, where impurity importance is the share of the forest's total error reduction attributed to each feature. Prefixes: \texttt{home\_} and \texttt{away\_} are a team's own value, \texttt{diff\_} is home minus away; \texttt{ewm} is the exponentially weighted average, \texttt{l4} and \texttt{l8} the last 4 and 8 games, \texttt{std} the season to date; \texttt{qb} marks the starting quarterback, \texttt{epa\_db} is EPA per dropback, and \texttt{elo\_p\_home} is the Elo home-win probability.}
+\label{fig:importance}
+\end{figure}
+
+\subsection{Ensembles}
+
+We next asked whether combining forecasts helps. We stacked by ordinary least squares with an intercept and unconstrained weights, fitting the weights on earlier seasons' out-of-sample predictions and applying them to the next season, 2013 to 2025, on the 3,562 games where every forecast exists. The weights in Table~\ref{tab:ensemble} are the averages of the thirteen yearly fits.
+
+% scripts/ensemble_external.py; data/processed/ensemble_results.json
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lcp{6.4cm}}
+\toprule
+\textbf{Forecast} & \textbf{Margin MAE} & \textbf{Note} \\
+\midrule
+Random forest, ridge, Elo (ours) & 10.22, 10.20, 10.25 & predictions correlated at 0.89--0.94 \\
+Stack of our three & 10.18 & \\
+nfelo & 10.01 & back-computed history, so optimistic \\
+Stack: ours and nfelo & 10.04 & our models receive weight near 0 \\
+Opening line & 10.02 & \\
+Closing line & 9.92 & \\
+Stack: ours, nfelo and the closing line & 9.95 & closing line 0.58, nfelo 0.72, ours between $-0.15$ and 0.01 \\
+\bottomrule
+\end{tabular}
+\caption{Stacking test on the home margin, 2013--2025, 3,562 games. The errors of our models differ from Table~\ref{tab:mae} because the sample is 2013--2025 only.}
+\label{tab:ensemble}
+\end{table}
+
+Averaging our own models gains a few hundredths of a point, because they agree with each other. nfelo is a better single forecast than anything we built, by 0.20 points; we did not compute a standard error for this gap, and we suspect its quarterback adjustment and its back-computed history, but did not test which. The stacks that include nfelo or the line are slightly worse than their best component, because the weights are fitted on past seasons and do not sum to one. No stack improves on the closing line, and whenever the line is a component it takes most of the weight. And the opening line, at 10.02, is already within 0.1 points of the close and better than everything we built; the week's movement improves the forecast of the margin only a little, a point we return to in Section~\ref{sec:line}.
+
+\subsection{Given the line}
+
+The strongest version of the test hands every model the closing spread and asks it to improve on it. We tried two kinds of model. A level model regresses the margin on the closing line and other inputs, for example the Elo spread. A residual model predicts the margin minus the closing line from inputs measured relative to the line, so a model with nothing to add returns the line unchanged. The residual ridge with three inputs uses Elo minus the line, nfelo minus the line, and the move from the opening to the closing line (Table~\ref{tab:given_line}).
+
+% scripts/ensemble_line.py; data/processed/ensemble_line_summary.json
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model, given the closing line} & \textbf{MAE} & \textbf{Minus line} & \textbf{Side covered} & \textbf{Return per \$} \\
+\midrule
+Closing line & 9.918 & & & \\
+Level: line and Elo & 9.932 & $+0.014 \pm 0.010$ & 49.9\% & $-4.7$\textcent \\
+Residual ridge: Elo, nfelo, line move & 9.922 & $+0.004 \pm 0.016$ & 51.8\% & $-1.1$\textcent \\
+Residual ridge: all 759 features & 9.928 & $+0.010 \pm 0.007$ & 49.7\% & $-5.2$\textcent \\
+Residual boosting: all features & 9.932 & $+0.014 \pm 0.012$ & 50.2\% & $-4.2$\textcent \\
+Residual forest: all features & 9.947 & $+0.029 \pm 0.016$ & 50.5\% & $-3.7$\textcent \\
+\bottomrule
+\end{tabular}
+\caption{Margin error on 3,562 games, 2013--2025, with the closing line as an input. Minus line: paired difference from the closing line's error with a week-clustered standard error. Side covered: share of games where the side the model favoured against the closing spread covered; the standard error is about 0.9 points in every row. Return per dollar: profit on a flat one-dollar bet on that side at $-110$, where break-even is 52.4\% and a coin flip returns $-4.5$ cents.}
+\label{tab:given_line}
+\end{table}
+
+No model given the closing line improves on it. The best model ties it: the three-input ridge changes the line by 0.71 points on average and ends 0.004 points worse, and its picks cover 51.8\%, within one standard error of break-even. The flexible learners are worse by one to two standard errors, because they fit noise in a residual that has no signal, and every strategy loses money at the standard price. What the features know is already in the closing line.
+
+\subsection{The same test in probabilities}
+
+A bettor cares about probabilities as much as points, so we repeated the comparison in that form. The forest predicts two scores. We add to them the distribution of its past out-of-sample errors to get a probability for any event; pooled over all test seasons the error standard deviations are 9.6 points for the home score and 9.4 for the away score, with correlation 0.01 between them. We score probabilities by the Brier score, the mean squared difference between the forecast probability and the 0/1 outcome; lower is better, and a coin flip scores 0.25. Over 2016--2025 the home-win probability from a normal distribution around the two scores has a Brier score of 0.2208, and the one from the repositioned historical table 0.2213, against 0.2220 for Elo and 0.2108 for the de-vigged closing moneyline (Table~\ref{tab:brier}). The model probabilities are roughly calibrated and slightly under-confident: home teams given 60 to 70\% won 65\% of the time (704 games), and the slope of a regression of the outcome on the forecast is 1.25, where a calibrated forecast gives 1. The gap to the market is in sharpness, meaning how far the probabilities move away from one half, rather than in bias.
+
+% scripts/rf_bivariate.py, scripts/forecast_checks.py; data/processed/model_rf_bivariate.json, forecast_checks.json
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+\textbf{Home-win probability from} & \textbf{Brier score} \\
+\midrule
+Forest, normal around the two predicted scores & 0.2208 \\
+Forest, repositioned historical table & 0.2213 \\
+Elo & 0.2220 \\
+De-vigged closing moneyline & \textbf{0.2108} \\
+\bottomrule
+\end{tabular}
+\caption{Brier score of the home-win probability, walk-forward 2016--2025, 2,751 games. Lower is better; a coin flip scores 0.25. No standard error was computed for the differences.}
+\label{tab:brier}
+\end{table}
+
+The sharper test is the event the line itself defines. On 2,696 games from 2016 to 2025, pushes removed, the model's probability that the home team covers the closing spread has a Brier score of 0.2568, slightly worse than always saying one half, and the slope of outcome on prediction is 0.06. When the model gives 60 to 70\% to cover (303 games), 52\% cover. The same probabilities are informative for events whose threshold does not depend on the line, such as the home team winning by more than 7: there the Brier score is 9\% lower than that of always predicting the base rate, and the slope is 1.18. So the failure is specific to the event the market defines. The closing spread is the market's median for the margin, set with everything the market knows, and conditioning on it removes exactly the part of the model's information that the market already has.
+
+A small live check completes the section. On the 48 games of weeks 1--3 of 2026, the forest's win probability scored a Brier of 0.230, Elo 0.231, the Kalshi pre-kickoff price 0.232 and the sportsbook 0.233, while the forest's margin error on the same games was 11.05 points against 10.41 for the closing spread. Three weeks cannot rank them. The check only confirms that the model's probabilities are of the same order as the market's in live use; the gap in Table~\ref{tab:brier} takes long samples to show.
+
+\section{Against the opening line}\label{sec:line}
+
+If a better forecast of the game cannot beat the closing line, the remaining question is whether the market gets to its closing number straight away. We find that it does not. This section measures the move from the opening line to the close and how much of it a simple model can see in advance.
+
+\subsection{How the line is made and how far it moves}
+
+Industry accounts describe the process as follows. A few sportsbooks post the first spreads for next week's games on Sunday evening. They build them from a team-strength rating, home advantage, rest and the starting quarterback, and at first accept only small bets, a few thousand dollars. Professional bettors bet against any number they think is wrong, the book moves it, and the maximum bet rises to tens of thousands of dollars by game day. Other books copy these lines. As Levitt~\cite{levitt2004} showed, the close is the bookmaker's own price rather than a vote of bettors.
+
+% scripts/line_var.py; data/processed/line_var_summary.json
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lrcccc}
+\toprule
+\textbf{Open to close} & \textbf{Games} & \textbf{SD (points)} & \textbf{Unchanged} & \textbf{$|$move$| \ge 3$} & \textbf{Excess kurtosis} \\
+\midrule
+Spread, 2015--2025 & 3,028 & 1.86 & 25\% & 10.6\% & 11.1 \\
+Spread, 2009--2025 & 4,630 & 1.79 & 23\% & 10.2\% & 8.8 \\
+Total, 2024--2025 & 557 & 1.33 & 25\% & 5.0\% & 3.0 \\
+\bottomrule
+\end{tabular}
+\caption{The move from the opening to the closing line in the nfelo game file. 2009--2025 is the full nfelo history; 2015--2025 is the window of the walk-forward tests in Section~\ref{sec:halfway}. Opening totals are recorded only from 2024. The 1st and 99th percentiles of the 2015--2025 spread move are $-5.5$ and $+5.0$ points.}
+\label{tab:moves}
+\end{table}
+
+Spread moves have fat tails, with an excess kurtosis of 11 (Table~\ref{tab:moves}, Figure~\ref{fig:moves}). About half of the games move by less than a point, one in ten moves three points or more. Over 2024--2025, the only seasons with opening totals, signed spread and total moves are nearly independent (correlation 0.08). Pick'em games move most: the standard deviation of the move is 2.1 points when the opener is within 2.5 points of zero, against 1.6 to 1.9 for larger spreads. One feature of the data needs flagging. In the 2022 season the opener equals the close in 59\% of games, against 16 to 25\% in every season from 2009 to 2021, which looks like a change in nfelo's opening-line source rather than in the market. It is visible as the spike in the right panel of Figure~\ref{fig:moves}. The share rises again to 29\% and 33\% in 2024 and 2025. We have not checked these openers against another source, and all results below include those seasons.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{line_var_moves.png}
+\caption{Open-to-close moves of the spread and the total. Left and centre: distributions on a log density scale, against a normal with the same standard deviation. Right: standard deviation of the spread move by season (orange) and, from 2024, of the total move (green), including the first 13 weeks of 2026; the dotted line is four times the share of games whose spread did not move, and the 2022 spike is discussed in the text.}
+\label{fig:moves}
+\end{figure}
+
+\subsection{The close moves halfway from the open toward a rating signal}\label{sec:halfway}
+
+Two measurements say what the move contains. The first is the value of knowing the close in advance. Suppose a bettor knew which way the line would move and bet that side at the opening spread, staking the same amount each time. A bet exists only where the line moved, which is 76\% of games, and pushes are removed. Over 2013--2025 this covers 55.0\% of the 2,694 decided bets, and 60.9\% of the 598 where the line went on to move more than two points, against a break-even of 52.4\%. Because the final margin has a standard deviation of 12.7 points around the spread, no single result says much, so professional bettors judge a bet by its closing-line value rather than by whether it won. The 55\% figure is the benchmark for anything done before the close.
+
+The second measurement asks how much of the move a simple signal sees. The signal is the opening line plus a ridge regression's forecast of the margin minus the opening line, with two inputs, Elo minus the open and nfelo minus the open, an intercept, and a penalty chosen by cross-validation; it is refit each season on the seasons before. Three signals were tried against the opener: this one, a ridge on all 759 features, and gradient boosting on all features. Only the two-rating signal did anything; the other two covered 51.1\% and 50.2\% of their picks at the open and are not shown further. We then fit the partial-adjustment equation
+\[
+\text{close} - \text{open} = \alpha + \lambda\,(\text{signal} - \text{open}) + \varepsilon
+\]
+by ordinary least squares. All spreads are in home-margin points, positive when the home team is favoured. Table~\ref{tab:partial} is walk-forward: $\lambda$ is fitted on the seasons before each test season, which requires at least 500 training games and so starts in 2015, giving the same 3,028 games as the first row of Table~\ref{tab:moves}. The $\lambda$ values by era and by size of disagreement, and the weights quoted below, are full-sample fits over 2013--2025 with standard errors that treat games as independent.
+
+% scripts/line_move_partial_adjustment.py; data/processed/line_move_partial_adjustment.json
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Predictor of the closing spread} & \textbf{Mean abs.\ error} & \textbf{Root mean sq.\ error} \\
+\midrule
+Opening line, unchanged & 1.19 & 1.88 \\
+Open $+\,\lambda\,($signal $-$ open$)$, $\lambda$ from prior seasons & 1.20 & 1.73 \\
+Signal used as the close ($\lambda = 1$) & 1.41 & \\
+\bottomrule
+\end{tabular}
+\caption{Predicting the closing spread walk-forward, 2015--2025, 3,028 games. Because 25\% of lines do not move and the signal always moves, the mean absolute error does not fall; the root mean square error, which weights large moves, does fall. The signal gets the direction of the move right in 62.5\% of games that move and 74\% of the 459 games where it disagrees with the open by more than two points. The root mean square error for $\lambda=1$ was not recorded.}
+\label{tab:partial}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{line_move_partial_adjustment.png}
+\caption{Left: closing minus opening spread against the signal minus the opening spread, in one-point bins, with bars of one standard error; the fitted slope is 0.49, so the market moves about half as far as the signal says. Right: the slope by size of disagreement, in bins of 0 to 1, 1 to 2, 2 to 3 and more than 3 points. ``Model'' in the axis labels is the two-rating signal of the text.}
+\label{fig:partial}
+\end{figure}
+
+First, the market absorbs about half of the signal by the close. The slope is 0.49 over the whole sample, and $0.45 \pm 0.04$, $0.46 \pm 0.04$ and $0.54 \pm 0.03$ in 2013--2016, 2017--2020 and 2021--2025. Moskowitz~\cite{moskowitz2021} reaches a similar half from the other side: in his data the final margin sits halfway between the opener and the close. Second, the market absorbs more when the signal is strong: the slope is $0.38 \pm 0.06$ and $0.38 \pm 0.04$ in the two bins under two points of disagreement (1,984 and 1,051 games), $0.43 \pm 0.05$ between two and three (399 games), and $0.73 \pm 0.07$ above three (128 games). This is consistent with Birge et al.~\cite{birge2021}, whose bookmaker moves the line only once the evidence against it is large, so that small disagreements are mostly ignored and large ones mostly acted on. Third, when the move is regressed directly on the two raw disagreements, Elo minus open and nfelo minus open, the weights are $-0.04$ on Elo and $0.34$ on nfelo, and the regression explains 15\% of the variance of the move. One reading is that the bettors who move the line use information close to nfelo's and that our simpler Elo adds nothing beyond it. Another is that nfelo's quarterback adjustment reflects news that the opener did not have. Most of the move is not visible to either rating.
+
+\subsection{Betting the opening line}
+
+We now look at the same signal as a bettor would: bet its side of the opening spread with the same stake every time. Over 2013--2025 this covered 53.3\% of 3,480 bets, pushes removed. In the 516 games where the signal disagreed with the opener by more than two points it covered 58.7\%, and the closing line moved toward the pick by 1.3 points on average (Table~\ref{tab:thresholds}, Figure~\ref{fig:thresholds}). Against the 52.4\% needed to break even at $-110$, the first number is not significant and the second is.
+
+% scripts/open_line_strategy_tests.py; data/processed/open_line_strategy_tests.json
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrcccc}
+\toprule
+\textbf{Disagreement with the open} & \textbf{Bets} & \textbf{Covered} & \textbf{Return per \$} & \textbf{$p$ vs break-even} & \textbf{Seasons up} \\
+\midrule
+Any amount & 3,480 & 53.3\% & $+1.7 \pm 1.6$\textcent & 0.15 & 8 of 13 \\
+More than 1 point & 1,540 & 55.1\% & $+5.3 \pm 2.4$\textcent & 0.016 & 11 of 13 \\
+More than 2 points & 516 & 58.7\% & $+12.1 \pm 4.1$\textcent & 0.002 & 9 of 13 \\
+More than 3 points & 125 & 63.2\% & $+20.7 \pm 8.3$\textcent & 0.010 & 9 of 12 \\
+\bottomrule
+\end{tabular}
+\caption{Flat bets on the signal's side of the opening spread at $-110$, 2013--2025. Seasons up: seasons with a positive total; the three-point rule had no bets in one season. The $p$-value is a one-sided exact binomial test of the cover rate against the 52.4\% needed to break even at $-110$; it treats bets as independent, and so do the standard errors on the return. The rows are nested, so the four tests are not independent of each other. Removing the vig adds 4.8 to 5.8 cents a bet, depending on the row.}
+\label{tab:thresholds}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{open_line_strategy_thresholds.png}
+\caption{Flat bets on the signal's side of the opening spread, 2013--2025. Left: profit per dollar by threshold, with and without the vig. Centre: total profit in units, where one unit is the stake of one bet. Right: cumulative profit in game order; the grey vertical lines mark the start of each season. The all-bets curve gives back about 22 units over the last two seasons and the two-point curve about 10. The ``more than 6'' group has only 7 bets and is shown for completeness.}
+\label{fig:thresholds}
+\end{figure}
+
+We do not present this as a trading strategy. A reader should weigh the following before taking the numbers at face value.
+
+\begin{enumerate}[nosep]
+\item \textbf{The thresholds were chosen after looking at the data,} and the rows are nested, so the smaller $p$-values overstate the evidence.
+\item \textbf{The edge is almost entirely nfelo's,} and nfelo's history is back-computed by its current model and its preseason ratings are seeded from the betting market. Part of what looks like beating the open is the market's own information arriving through nfelo.
+\item \textbf{Some of the signal's information arrives after the opener.} nfelo's quarterback adjustment uses the starter known at kickoff, which can reflect midweek injury news; both ratings include the results of the Sunday night and Monday night games that the opener may predate. We did not rerun the test with these removed.
+\item \textbf{The opening number is available briefly and at low limits,} so the realisable return is smaller than the table shows. We have not measured by how much.
+\item \textbf{The recent seasons are weak.} For the two-point rule the two worst seasons were the two most recent, at $-17\%$ and $-8\%$; the all-bets rule lost 8\% in 2024 and broke even in 2025 (Figure~\ref{fig:thresholds}, right).
+\item \textbf{The 2026 test is inconclusive.} The closest thing to a clean test is the 2026 season at the opening lines actually posted, with the ridge fitted on 2009--2025, though the nfelo ratings were taken from the December download rather than frozen each week. Through week 13 the rule has 186 decided picks, of which 51.1\% covered (standard error 3.7 percentage points), for a return of $-2.5$ cents per dollar; the 64 picks with a disagreement above one point covered 46.9\%, and 11 of the 17 above two points covered. The close did move toward the picks, by 0.32 points on average (standard error 0.10), so the signal is seeing something the opener does not, but at this sample size the cover rate cannot be told apart from a coin flip or from the 53.3\% of the history. The first seven weeks score 51.5\% on the October ratings and 54.4\% on the December ones, which is another sign of how much the back-computed ratings move.
+\end{enumerate}
+
+What the result does establish is narrower. The opening line is an early, less informed version of the closing line. The close moves about half of the way from the opener toward a public rating signal, and further when the disagreement is larger. So any edge that exists is available only before the close.
+
+\section{Future work}\label{sec:future}
+
+The results so far point in one direction. The pre-game line cannot be beaten with public data because the information is public and the market has a week to absorb it. The one place the market falls short of its own final answer is in time, between the opening line and the close. The natural next step is to follow the line past kickoff, where the market has seconds rather than days, and to close the gaps that remain in the opening-line result.
+
+\paragraph{The in-play line.} Once a game starts, the line has to be re-made after every play, and on Kalshi that is where most of the trading is: 82\% of winner contracts trade after kickoff. The play-by-play data describe the state of the game after each play, that is the score, the time left, the down and distance, the field position, which team has the ball, and the timeouts remaining. From that state we want the probability of each final score, which is the pre-game distribution of Section~\ref{sec:risk} conditioned on what has already happened, and from that distribution a fair price for every contract on the game, updated after every event. Three things carry over from this report. The benchmark changes from the closing line to the in-play Kalshi price, and the public win-probability models distributed with the play-by-play data take the role that Elo played before the game. The evaluation is the one used in Sections~\ref{sec:centre} and~\ref{sec:line}: Brier score against the exchange price, calibration, and whether a model that updates faster or more accurately than the order book could have traded against it. And the key numbers matter even more late in a game, when a field goal or a touchdown decides the result, so the right object is a discrete grid over remaining points rather than a smooth curve. The play-by-play features that added nothing before the game, because the closing line already held them, are exactly the inputs this model needs. One result from our Kalshi data bears on the design: in-game order flow on Kalshi has no lasting effect on the price, which follows the scoreboard, so an in-play model competes on how well it reads each play rather than on reading the flow. Two things are missing before this can be built. Each play has to be aligned with the exchange tape by clock time, which the play-by-play data do not carry directly, and the exchange's in-play prices have to be collected at the level of individual trades, which the historical tape already allows.
+
+\paragraph{What the opening-line edge is made of.} Section~\ref{sec:line} lists three ways in which the two-rating signal can hold information that the opener did not have: nfelo's starting-quarterback adjustment, which reflects the starter known at kickoff; the results of the Sunday night and Monday night games, which the opener may predate; and nfelo's back-computed history. Each can be removed in turn on the 2013--2025 sample, with the threshold fixed in advance and closing-line value as the primary measure, since it needs far fewer games than the cover rate to detect the same effect. What survives all three removals is the genuine edge over the opener, and we expect it to be smaller than the 58.7\% reported.
+
+\paragraph{The data behind the opener.} Two things were flagged in Section~\ref{sec:line} and left open: which sportsbook's number, posted at what time, nfelo's opener represents; and the 2022 season, in which 59\% of recorded openers equal the close. Both can be checked against a second source of historical opening lines. If the 2022 openers turn out to be copies of the close, the partial-adjustment and threshold tables should be rerun without that season.
+
+\paragraph{Predicting the move from midweek news.} Everything our models know is in the line by kickoff, and the open-to-close move is what they do not see. The information that arrives between the opener and the close, injury reports, quarterback status changes and weather forecasts, is the obvious candidate. The injury reports are time-stamped and filed about two days before kickoff, so features built from them as of the report date, rather than as of kickoff, could be tested directly as predictors of the move.
+
+\paragraph{Totals.} The partial-adjustment test and the threshold table were built on spreads. Opening totals exist in the nfelo file from 2024, so the sample is small, but the literature suggests the total is set more against public demand than the spread, which makes it the more likely place for an inefficiency to survive.
+
+\section{What we learned}\label{sec:conc}
+
+\begin{enumerate}[nosep]
+\item \textbf{The closing line is not beaten by public data and standard models.} A two-output forest, a ridge regression, Elo, nfelo and every stack of them sit behind the close: our models and Elo by 0.3 points of margin error over 4,363 walk-forward games, nfelo by 0.1 points over the 3,562 games where it exists. The line is better in 15 of 16 seasons. This is the same result Harville found in 1980 with a linear model, and more features and more flexible learners did not change it.
+\item \textbf{Given the line, nothing adds to it.} The best model handed the closing spread does not improve on it, flexible learners make it worse, and the 226 matchup features that predict the margin stop predicting it once the spread is subtracted. The features are mostly measures of team strength, and the market has them.
+\item \textbf{The same holds in probabilities.} The model's win probabilities are roughly calibrated but score 0.010 worse than the moneyline on the Brier scale, and its probability that a team covers the spread has a Brier score of 0.257 and a slope of 0.06, so it carries no information about covering. The model's distributions are informative for events fixed in advance; they carry nothing extra about the event the line defines.
+\item \textbf{The opening line is an early version of the closing line.} The close moves about half of the way from the opener toward a two-rating signal, further when the disagreement is large, and a bettor who knew the close in advance would have covered 55\% of bets at the opener. Betting the signal's side of the opener covered 53.3\% overall and 58.7\% on large disagreements, before the caveats of Section~\ref{sec:line}, which are substantial.
+\item \textbf{The line reaches our models' information during the week.} By kickoff the line contains everything our models know; at the open it does not yet, and the gap closes during the week. A good public rating anticipates part of the move: it explains about 15\% of its variance and gets the direction right in 62\% of the lines that move. Most of the move is not visible to the rating, and we have not identified what drives it.
+\item \textbf{Leakage is the main practical risk in this kind of work.} A well-maintained public dataset handed us two post-game columns, and a first model reached an impossible error of 2.4 points before we caught it. A perturbation test and a sanity check against the literature's error levels were both needed.
+\end{enumerate}
+
+\bibliographystyle{plainnat}
+\bibliography{riskpredictor}
+\end{document}

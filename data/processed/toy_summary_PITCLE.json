@@ -1,0 +1,287 @@
+{
+  "game": {
+    "home": "CLE",
+    "away": "PIT",
+    "kickoff": "2026-10-01 20:15",
+    "book_spread_home": -2.5,
+    "book_total": 38.5,
+    "kalshi_home_win_mid": 0.425
+  },
+  "prior": {
+    "n_games": 3076,
+    "mean_margin": 1.882,
+    "mean_total": 45.666,
+    "p_home_win": 0.5501,
+    "nonzero_cells": 1815
+  },
+  "tilt_book": {
+    "lambda_margin": -0.02224,
+    "lambda_total": -0.03993,
+    "mean_margin": -2.5,
+    "mean_total": 38.5,
+    "p_home_win": 0.4242
+  },
+  "tilt_market": {
+    "implied_spread_home": -2.217,
+    "implied_total": 38.822,
+    "p_home_win": 0.4326,
+    "rmse_vs_mids_cents": 1.77
+  },
+  "tilt_market3": {
+    "lambda": [
+      -0.02312,
+      -0.03656,
+      -0.00061
+    ],
+    "mean_margin": -2.16,
+    "mean_total": 38.873,
+    "sd_margin": 12.26,
+    "p_home_win": 0.4274,
+    "rmse_vs_mids_cents": 0.97
+  },
+  "sd_margin_prior": 14.15,
+  "sd_margin_book_tilt": 13.64,
+  "mae_vs_mid_cents_prior": 11.2,
+  "mae_vs_mid_cents_prior_by_kind": {
+    "spread": 8.74,
+    "total": 14.3,
+    "winner": 12.51
+  },
+  "mae_vs_mid_cents_book_tilt": 1.52,
+  "mae_vs_mid_cents_book_tilt_by_kind": {
+    "spread": 1.98,
+    "total": 1.06,
+    "winner": 0.08
+  },
+  "mae_vs_mid_cents_market_tilt": 1.49,
+  "mae_vs_mid_cents_market_tilt_by_kind": {
+    "spread": 2.0,
+    "total": 0.88,
+    "winner": 0.76
+  },
+  "mae_vs_mid_cents_market_tilt3": 0.76,
+  "mae_vs_mid_cents_market_tilt3_by_kind": {
+    "spread": 0.64,
+    "total": 0.99,
+    "winner": 0.24
+  },
+  "mae_vs_mid_cents_normal": 1.89,
+  "mae_vs_mid_cents_normal_by_kind": {
+    "spread": 2.32,
+    "total": 1.48,
+    "winner": 0.28
+  },
+  "n_contracts": 46,
+  "n_book_tilt_outside_bid_ask": 32,
+  "contracts_outside_bid_ask": [
+    {
+      "title": "CLE Browns wins by over 1.5 points",
+      "bid": 0.39,
+      "ask": 0.4,
+      "book_tilt": 0.403
+    },
+    {
+      "title": "PIT Steelers wins by over 3.5 points",
+      "bid": 0.42,
+      "ask": 0.43,
+      "book_tilt": 0.456
+    },
+    {
+      "title": "CLE Browns wins by over 3.5 points",
+      "bid": 0.29,
+      "ask": 0.3,
+      "book_tilt": 0.312
+    },
+    {
+      "title": "PIT Steelers wins by over 4.5 points",
+      "bid": 0.39,
+      "ask": 0.4,
+      "book_tilt": 0.427
+    },
+    {
+      "title": "CLE Browns wins by over 4.5 points",
+      "bid": 0.27,
+      "ask": 0.28,
+      "book_tilt": 0.294
+    },
+    {
+      "title": "PIT Steelers wins by over 5.5 points",
+      "bid": 0.37,
+      "ask": 0.38,
+      "book_tilt": 0.403
+    },
+    {
+      "title": "CLE Browns wins by over 5.5 points",
+      "bid": 0.25,
+      "ask": 0.27,
+      "book_tilt": 0.273
+    },
+    {
+      "title": "PIT Steelers wins by over 6.5 points",
+      "bid": 0.34,
+      "ask": 0.35,
+      "book_tilt": 0.362
+    },
+    {
+      "title": "CLE Browns wins by over 6.5 points",
+      "bid": 0.22,
+      "ask": 0.24,
+      "book_tilt": 0.241
+    },
+    {
+      "title": "PIT Steelers wins by over 7.5 points",
+      "bid": 0.28,
+      "ask": 0.29,
+      "book_tilt": 0.311
+    },
+    {
+      "title": "CLE Browns wins by over 7.5 points",
+      "bid": 0.18,
+      "ask": 0.2,
+      "book_tilt": 0.202
+    },
+    {
+      "title": "PIT Steelers wins by over 9.5 points",
+      "bid": 0.25,
+      "ask": 0.26,
+      "book_tilt": 0.281
+    },
+    {
+      "title": "CLE Browns wins by over 9.5 points",
+      "bid": 0.15,
+      "ask": 0.16,
+      "book_tilt": 0.171
+    },
+    {
+      "title": "PIT Steelers wins by over 10.5 points",
+      "bid": 0.22,
+      "ask": 0.24,
+      "book_tilt": 0.253
+    },
+    {
+      "title": "CLE Browns wins by over 10.5 points",
+      "bid": 0.13,
+      "ask": 0.14,
+      "book_tilt": 0.15
+    },
+    {
+      "title": "PIT Steelers wins by over 13.5 points",
+      "bid": 0.17,
+      "ask": 0.18,
+      "book_tilt": 0.221
+    },
+    {
+      "title": "CLE Browns wins by over 13.5 points",
+      "bid": 0.1,
+      "ask": 0.11,
+      "book_tilt": 0.122
+    },
+    {
+      "title": "PIT Steelers wins by over 14.5 points",
+      "bid": 0.15,
+      "ask": 0.16,
+      "book_tilt": 0.183
+    },
+    {
+      "title": "CLE Browns wins by over 14.5 points",
+      "bid": 0.09,
+      "ask": 0.1,
+      "book_tilt": 0.102
+    },
+    {
+      "title": "PIT Steelers wins by over 16.5 points",
+      "bid": 0.12,
+      "ask": 0.13,
+      "book_tilt": 0.158
+    },
+    {
+      "title": "PIT Steelers wins by over 17.5 points",
+      "bid": 0.09,
+      "ask": 0.11,
+      "book_tilt": 0.134
+    },
+    {
+      "title": "PIT Steelers wins by over 20.5 points",
+      "bid": 0.06,
+      "ask": 0.07,
+      "book_tilt": 0.099
+    },
+    {
+      "title": "Over 20.5 points",
+      "bid": 0.95,
+      "ask": 0.96,
+      "book_tilt": 0.924
+    },
+    {
+      "title": "Over 23.5 points",
+      "bid": 0.9,
+      "ask": 0.91,
+      "book_tilt": 0.877
+    },
+    {
+      "title": "Over 26.5 points",
+      "bid": 0.84,
+      "ask": 0.85,
+      "book_tilt": 0.822
+    },
+    {
+      "title": "Over 29.5 points",
+      "bid": 0.77,
+      "ask": 0.78,
+      "book_tilt": 0.76
+    },
+    {
+      "title": "Over 35.5 points",
+      "bid": 0.6,
+      "ask": 0.61,
+      "book_tilt": 0.582
+    },
+    {
+      "title": "Over 36.5 points",
+      "bid": 0.56,
+      "ask": 0.57,
+      "book_tilt": 0.551
+    },
+    {
+      "title": "Over 37.5 points",
+      "bid": 0.52,
+      "ask": 0.53,
+      "book_tilt": 0.509
+    },
+    {
+      "title": "Over 40.5 points",
+      "bid": 0.42,
+      "ask": 0.43,
+      "book_tilt": 0.42
+    },
+    {
+      "title": "Over 41.5 points",
+      "bid": 0.39,
+      "ask": 0.4,
+      "book_tilt": 0.385
+    },
+    {
+      "title": "Over 53.5 points",
+      "bid": 0.11,
+      "ask": 0.12,
+      "book_tilt": 0.123
+    }
+  ],
+  "p_margin_exact": {
+    "-7": 0.0515,
+    "-3": 0.0722,
+    "-1": 0.0234,
+    "0": 0.0042,
+    "1": 0.0194,
+    "3": 0.0681,
+    "6": 0.0318,
+    "7": 0.0394,
+    "10": 0.0216
+  },
+  "push_risk_if_line_were_-3": 0.0722,
+  "conditioning_demo": {
+    "restriction": "final CLE>=10 and PIT>=7",
+    "p_home_win": 0.4768,
+    "mean_total": 42.12
+  }
+}

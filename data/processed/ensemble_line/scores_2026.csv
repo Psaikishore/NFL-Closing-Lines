@@ -1,0 +1,6 @@
+model,n,seasons,mae,mae_line,diff,se_week,se_season,seasons_better,n_seasons,ats_picks,ats_cover_pct,ats_se_pct,mean_abs_disagreement
+line + nfelo + open line,193,2026-2026,9.496,9.324,0.089,0.04,,0,1,186,26.34,7.26,0.666
+"residual: ridge, 3 inputs",193,2026-2026,9.335,9.324,0.011,0.016,,0,1,186,47.31,3.39,0.333
+"residual: ridge, all features",193,2026-2026,9.305,9.324,-0.019,0.03,,1,1,186,51.61,4.66,0.311
+"residual: boosting, all features",193,2026-2026,9.347,9.324,0.023,0.044,,0,1,186,50.0,2.96,0.513
+"residual: forest, all features",193,2026-2026,9.277,9.324,-0.047,0.048,,1,1,186,53.23,4.19,0.671

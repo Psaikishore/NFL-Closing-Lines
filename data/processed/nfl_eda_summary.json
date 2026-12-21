@@ -1,0 +1,41 @@
+{
+  "n_games": 3076,
+  "n_regular": 2943,
+  "seasons": "2015-2026",
+  "p_margin": {
+    "1": 0.0449,
+    "2": 0.0462,
+    "3": 0.1479,
+    "4": 0.0465,
+    "5": 0.0439,
+    "6": 0.0692,
+    "7": 0.0871,
+    "8": 0.0432,
+    "10": 0.0471,
+    "14": 0.0517
+  },
+  "p_tie": 0.0033,
+  "home_win_rate": 0.5484,
+  "ats_error_mean": 0.026,
+  "ats_error_sd": 12.729,
+  "key_number_ratio": {
+    "3": 2.88,
+    "4": 0.87,
+    "6": 1.46,
+    "7": 1.86,
+    "10": 1.12,
+    "14": 1.47
+  },
+  "total_mean": 45.67,
+  "total_sd": 13.91,
+  "total_error_mean": 0.4,
+  "total_error_sd": 13.239,
+  "corr_margin_total": 0.0268,
+  "corr_absmargin_total": 0.034,
+  "corr_ats_err_total_err": 0.0262,
+  "parity_check_same": 1.0,
+  "sportsbook_overround_mean": 0.0311,
+  "sportsbook_brier": 0.2119,
+  "sportsbook_logloss": 0.6134,
+  "stern_brier": 0.2125
+}

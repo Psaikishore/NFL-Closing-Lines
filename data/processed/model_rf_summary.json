@@ -1,0 +1,93 @@
+{
+  "n_games": 4363,
+  "n_features": 759,
+  "test_seasons": "2010-2025",
+  "point_mae": {
+    "league average": {
+      "home": 8.094375757941476,
+      "away": 7.904907567460514,
+      "margin": 11.17813172420984,
+      "total": 11.022694726167453
+    },
+    "Elo": {
+      "margin": 10.382132189673088
+    },
+    "ridge (multi-output)": {
+      "home": 7.618243283689726,
+      "away": 7.4013920072865345,
+      "margin": 10.34129526324924,
+      "total": 10.631177925414013
+    },
+    "random forest (multi-output)": {
+      "home": 7.63358332729601,
+      "away": 7.445689716491295,
+      "margin": 10.35192218739429,
+      "total": 10.662733729993146
+    },
+    "closing line": {
+      "margin": 10.054205821682329,
+      "total": 10.471349988539995
+    }
+  },
+  "winner_accuracy": {
+    "rf": 0.647,
+    "ridge": 0.6463,
+    "elo": 0.6452,
+    "line": 0.6631
+  },
+  "ats_accuracy": {
+    "rf": 0.4986,
+    "ridge": 0.5019,
+    "elo": 0.5063
+  },
+  "probabilistic_2016_2025": {
+    "RF scores -> grid": {
+      "win Brier": 0.22134967768673658,
+      "win logloss": 0.6331472220971219,
+      "cover Brier": 0.25682482344680324,
+      "over Brier": 0.254950607208456
+    },
+    "RF margin -> normal(12.73)": {
+      "win Brier": 0.22062959485118597,
+      "win logloss": 0.63119690252327
+    },
+    "ridge scores -> grid": {
+      "win Brier": 0.2204068136408839,
+      "win logloss": 0.6309000636613455,
+      "cover Brier": 0.25621590059430693,
+      "over Brier": 0.25434667841056846
+    },
+    "Elo": {
+      "win Brier": 0.22197379299109332,
+      "win logloss": 0.6345657155946689
+    },
+    "closing line -> grid": {
+      "win Brier": 0.21246546364887356,
+      "win logloss": 0.6135069631114498,
+      "cover Brier": 0.25042565873282746,
+      "over Brier": 0.2501289050251952
+    },
+    "de-vigged moneyline": {
+      "win Brier": 0.21078786355787016,
+      "win logloss": 0.6090138485929947
+    }
+  },
+  "top_features": {
+    "diff_ewm_adj_margin": 0.0516,
+    "diff_ewm_margin": 0.0396,
+    "elo_diff": 0.0329,
+    "elo_spread": 0.0318,
+    "elo_p_home": 0.0311,
+    "away_ewm_yards_play": 0.0119,
+    "home_qb_ewm_success": 0.0072,
+    "away_l8_yards_play": 0.0068,
+    "home_ewm_yards_play": 0.0063,
+    "home_ewm_points_per_drive": 0.0061,
+    "home_qb_ewm_epa_db": 0.0061,
+    "home_ewm_points_for": 0.0059,
+    "home_ewm_success_rate": 0.0056,
+    "diff_ewm_points_for": 0.0055,
+    "away_ewm_pass_epa_play": 0.0054
+  },
+  "rf_sd_margin_corr_with_abs_error": 0.035
+}

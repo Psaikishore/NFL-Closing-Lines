@@ -1,0 +1,32 @@
+{
+  "n": 4363,
+  "sd_home_res": 9.64,
+  "sd_away_res": 9.36,
+  "corr_res": 0.011,
+  "sd_margin_res": 13.36,
+  "sd_total_res": 13.51,
+  "sd_home_score": 10.21,
+  "sd_away_score": 9.83,
+  "r2_home": 0.108,
+  "r2_away": 0.093,
+  "pred_range_home": [
+    15.8,
+    33.3
+  ],
+  "pred_range_away": [
+    13.3,
+    30.4
+  ],
+  "res_sd_by_pred_home": {
+    "low": 9.2,
+    "mid": 9.59,
+    "high": 10.11
+  },
+  "res_sd_by_pred_away": {
+    "low": 8.88,
+    "mid": 9.44,
+    "high": 9.76
+  },
+  "bvn_win_brier_2016_2025": 0.2207,
+  "grid_win_brier_2016_2025": 0.2213
+}

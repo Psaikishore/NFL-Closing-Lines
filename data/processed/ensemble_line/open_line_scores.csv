@@ -1,0 +1,6 @@
+model,mae,minus_open,se,minus_close,cover_at_open_pct,cover_se_pct,roi_at_open_pct,roi_se_pct,bets,slope_of_market_move_on_disagreement,mean_abs_disagreement
+opening line,10.015,0.0,0.0,0.097,,,,,,,
+closing line,9.918,-0.097,0.03,0.0,55.01,0.9,5.02,1.72,2694.0,1.0,1.214
+"residual to open: ridge, Elo + nfelo",9.979,-0.036,0.023,0.061,53.28,0.86,1.71,1.63,3480.0,0.492,1.096
+"residual to open: ridge, all features",10.011,-0.004,0.006,0.093,51.09,0.81,-2.46,1.56,3480.0,0.39,0.277
+"residual to open: boosting, all features",10.053,0.037,0.017,0.135,50.17,0.87,-4.22,1.67,3480.0,0.023,0.825

@@ -1,0 +1,192 @@
+{
+ "injuries": {
+  "rows": 90735,
+  "after_kickoff_rows": 26,
+  "after_kickoff_pct": 0.029,
+  "games_with_any_late_row": 8,
+  "games": 4622,
+  "by_season": [
+   {
+    "season": 2009.0,
+    "rows": 4821,
+    "after_kickoff": 0,
+    "share_after_pct": 0.0,
+    "median_hours_before": 56.61277777777778,
+    "no_timestamp": 4804
+   },
+   {
+    "season": 2010.0,
+    "rows": 4491,
+    "after_kickoff": 0,
+    "share_after_pct": 0.0,
+    "median_hours_before": 55.09722222222222,
+    "no_timestamp": 62
+   },
+   {
+    "season": 2011.0,
+    "rows": 4971,
+    "after_kickoff": 0,
+    "share_after_pct": 0.0,
+    "median_hours_before": 55.00861111111111,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2012.0,
+    "rows": 5533,
+    "after_kickoff": 0,
+    "share_after_pct": 0.0,
+    "median_hours_before": 54.88305555555556,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2013.0,
+    "rows": 5070,
+    "after_kickoff": 1,
+    "share_after_pct": 0.02,
+    "median_hours_before": 55.1075,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2014.0,
+    "rows": 5078,
+    "after_kickoff": 0,
+    "share_after_pct": 0.0,
+    "median_hours_before": 54.749027777777776,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2015.0,
+    "rows": 5232,
+    "after_kickoff": 1,
+    "share_after_pct": 0.02,
+    "median_hours_before": 54.625277777777775,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2016.0,
+    "rows": 5115,
+    "after_kickoff": 0,
+    "share_after_pct": 0.0,
+    "median_hours_before": 54.766666666666666,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2017.0,
+    "rows": 5104,
+    "after_kickoff": 0,
+    "share_after_pct": 0.0,
+    "median_hours_before": 54.933055555555555,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2018.0,
+    "rows": 5133,
+    "after_kickoff": 2,
+    "share_after_pct": 0.04,
+    "median_hours_before": 54.99111111111111,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2019.0,
+    "rows": 5392,
+    "after_kickoff": 5,
+    "share_after_pct": 0.09,
+    "median_hours_before": 54.68347222222222,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2020.0,
+    "rows": 5661,
+    "after_kickoff": 13,
+    "share_after_pct": 0.23,
+    "median_hours_before": 55.11611111111111,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2021.0,
+    "rows": 5587,
+    "after_kickoff": 3,
+    "share_after_pct": 0.05,
+    "median_hours_before": 47.55361111111111,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2022.0,
+    "rows": 5665,
+    "after_kickoff": 0,
+    "share_after_pct": 0.0,
+    "median_hours_before": 47.095555555555556,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2023.0,
+    "rows": 5599,
+    "after_kickoff": 0,
+    "share_after_pct": 0.0,
+    "median_hours_before": 47.06777777777778,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2024.0,
+    "rows": 6215,
+    "after_kickoff": 1,
+    "share_after_pct": 0.02,
+    "median_hours_before": 47.20611111111111,
+    "no_timestamp": 0
+   },
+   {
+    "season": 2025.0,
+    "rows": 6068,
+    "after_kickoff": 0,
+    "share_after_pct": 0.0,
+    "median_hours_before": NaN,
+    "no_timestamp": 6068
+   }
+  ],
+  "note": "features use the week's report by (season, week, team); rows modified after kickoff are the leak candidates"
+ },
+ "line_inputs": {
+  "closing-line models (week_1111 table 1)": "all see spread_line (close); residual ridge 3-input also sees line_move = close - open; both exist only at the close, and the scoring is against the close",
+  "opening-line models (week_1111 table 2)": "see open_line, elo_spread, nfelo (and features); never spread_line or line_move; trained on margin - open",
+  "nflverse close vs nfelo close agree within 0.5 pts (%)": 92.4,
+  "games where the line moved (%)": 77.4
+ },
+ "nfelo_by_era": [
+  {
+   "era": "2009-2012",
+   "games": 1068,
+   "mae_nfelo_vs_close": 1.83,
+   "mae_elo_vs_close": 2.27,
+   "mae_nfelo_vs_margin": 10.9,
+   "mae_elo_vs_margin": 11.12,
+   "mae_close_vs_margin": 10.81
+  },
+  {
+   "era": "2013-2016",
+   "games": 1068,
+   "mae_nfelo_vs_close": 1.74,
+   "mae_elo_vs_close": 2.48,
+   "mae_nfelo_vs_margin": 9.99,
+   "mae_elo_vs_margin": 10.21,
+   "mae_close_vs_margin": 10.06
+  },
+  {
+   "era": "2017-2020",
+   "games": 1070,
+   "mae_nfelo_vs_close": 1.91,
+   "mae_elo_vs_close": 2.6,
+   "mae_nfelo_vs_margin": 10.1,
+   "mae_elo_vs_margin": 10.35,
+   "mae_close_vs_margin": 9.98
+  },
+  {
+   "era": "2021-2025",
+   "games": 1424,
+   "mae_nfelo_vs_close": 1.7,
+   "mae_elo_vs_close": 2.53,
+   "mae_nfelo_vs_margin": 9.96,
+   "mae_elo_vs_margin": 10.2,
+   "mae_close_vs_margin": 9.76
+  }
+ ]
+}

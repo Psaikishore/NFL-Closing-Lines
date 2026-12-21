@@ -1,0 +1,256 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Baker and McHale(2013)]{bakermchale2013}
+Rose~D. Baker and Ian~G. McHale.
+\newblock Forecasting exact scores in {N}ational {F}ootball {L}eague games.
+\newblock \emph{International Journal of Forecasting}, 29\penalty0
+  (1):\penalty0 122--130, 2013.
+
+\bibitem[Birge et~al.(2021)Birge, Feng, Keskin, and Schultz]{birge2021}
+John~R. Birge, Yifan Feng, N.~Bora Keskin, and Adam Schultz.
+\newblock Dynamic learning and market making in spread betting markets with
+  informed bettors.
+\newblock \emph{Operations Research}, 69\penalty0 (6):\penalty0 1746--1766,
+  2021.
+
+\bibitem[Boulier and Stekler(2003)]{boulierstekler2003}
+Bryan~L. Boulier and Herman~O. Stekler.
+\newblock Predicting the outcomes of {N}ational {F}ootball {L}eague games.
+\newblock \emph{International Journal of Forecasting}, 19\penalty0
+  (2):\penalty0 257--270, 2003.
+
+\bibitem[Dare et~al.(2005)Dare, Gandar, Zuber, and Pavlik]{dare2005}
+William~H. Dare, John~M. Gandar, Richard~A. Zuber, and Robert~M. Pavlik.
+\newblock In search of the source of informed trader information in the college
+  football betting market.
+\newblock \emph{Applied Financial Economics}, 15\penalty0 (3):\penalty0
+  143--152, 2005.
+
+\bibitem[Dare et~al.(2015)Dare, Dennis, and Paul]{dare2015}
+William~H. Dare, Steven~A. Dennis, and Rodney~J. Paul.
+\newblock Player absence and betting lines in the {NBA}.
+\newblock \emph{Finance Research Letters}, 13:\penalty0 130--136, 2015.
+
+\bibitem[Divos et~al.(2018)Divos, Del Bano~Rollin, Bihari, and Aste]{divos2018}
+Peter Divos, Sebastian Del Bano~Rollin, Zsolt Bihari, and Tomaso Aste.
+\newblock Risk-neutral pricing and hedging of in-play football bets.
+\newblock \emph{Applied Mathematical Finance}, 25\penalty0 (4):\penalty0
+  315--335, 2018.
+
+\bibitem[Dixon and Coles(1997)]{dixoncoles1997}
+Mark~J. Dixon and Stuart~G. Coles.
+\newblock Modelling association football scores and inefficiencies in the
+  football betting market.
+\newblock \emph{Journal of the Royal Statistical Society: Series C},
+  46\penalty0 (2):\penalty0 265--280, 1997.
+
+\bibitem[{FiveThirtyEight}(2023)]{fivethirtyeightelo}
+{FiveThirtyEight}.
+\newblock {NFL} {E}lo ratings: data and methodology.
+\newblock \url{https://github.com/fivethirtyeight/data/tree/master/nfl-elo},
+  2023.
+
+\bibitem[Franck et~al.(2010)Franck, Verbeek, and N{\"u}esch]{franck2010}
+Egon Franck, Erwin Verbeek, and Stephan N{\"u}esch.
+\newblock Prediction accuracy of different market structures: bookmakers versus
+  a betting exchange.
+\newblock \emph{International Journal of Forecasting}, 26\penalty0
+  (3):\penalty0 448--459, 2010.
+
+\bibitem[Franck et~al.(2013)Franck, Verbeek, and N{\"u}esch]{franck2013}
+Egon Franck, Erwin Verbeek, and Stephan N{\"u}esch.
+\newblock Inter-market arbitrage in betting.
+\newblock \emph{Economica}, 80\penalty0 (318):\penalty0 300--325, 2013.
+
+\bibitem[Galekwa et~al.(2024)]{mlreview2024}
+Ren{\'e}~Manass{\'e} Galekwa et~al.
+\newblock A systematic review of machine learning in sports betting:
+  techniques, challenges, and future directions.
+\newblock arXiv:2410.21484, 2024.
+
+\bibitem[Gandar et~al.(1998)Gandar, Dare, Brown, and Zuber]{gandar1998}
+John~M. Gandar, William~H. Dare, Craig~R. Brown, and Richard~A. Zuber.
+\newblock Informed traders and price variations in the betting market for
+  professional basketball games.
+\newblock \emph{Journal of Finance}, 53\penalty0 (1):\penalty0 385--401, 1998.
+
+\bibitem[Glickman and Stern(1998)]{glickmanstern1998}
+Mark~E. Glickman and Hal~S. Stern.
+\newblock A state-space model for {N}ational {F}ootball {L}eague scores.
+\newblock \emph{Journal of the American Statistical Association}, 93\penalty0
+  (441):\penalty0 25--35, 1998.
+
+\bibitem[Glickman and Stern(2017)]{glickmanstern2017}
+Mark~E. Glickman and Hal~S. Stern.
+\newblock Estimating team strength in the {NFL}.
+\newblock In \emph{Handbook of Statistical Methods and Analyses in Sports},
+  pages 113--136. CRC Press, 2017.
+
+\bibitem[Gray and Gray(1997)]{graygray1997}
+Philip~K. Gray and Stephen~F. Gray.
+\newblock Testing market efficiency: evidence from the {NFL} sports betting
+  market.
+\newblock \emph{The Journal of Finance}, 52\penalty0 (4):\penalty0 1725--1737,
+  1997.
+
+\bibitem[Greer(2026)]{nfelo}
+Robby Greer.
+\newblock nfelo: an {E}lo-based {NFL} prediction model.
+\newblock \url{https://github.com/greerreNFL/nfelo}, 2026.
+
+\bibitem[Harville(1980)]{harville1980}
+David Harville.
+\newblock Predictions for {N}ational {F}ootball {L}eague games via linear-model
+  methodology.
+\newblock \emph{Journal of the American Statistical Association}, 75\penalty0
+  (371):\penalty0 516--524, 1980.
+
+\bibitem[Hub{\'a}{\v{c}}ek et~al.(2019)Hub{\'a}{\v{c}}ek, {\v{S}}ourek, and
+  {\v{Z}}elezn{\'y}]{hubacek2019}
+Ond{\v{r}}ej Hub{\'a}{\v{c}}ek, Gustav {\v{S}}ourek, and Filip
+  {\v{Z}}elezn{\'y}.
+\newblock Exploiting sports-betting market using machine learning.
+\newblock \emph{International Journal of Forecasting}, 35\penalty0
+  (2):\penalty0 783--796, 2019.
+
+\bibitem[Kain and Logan(2014)]{kain2014}
+Kyle~J. Kain and Trevon~D. Logan.
+\newblock Are sports betting markets prediction markets? {Evidence} from a new
+  test.
+\newblock \emph{Journal of Sports Economics}, 15\penalty0 (1):\penalty0 45--63,
+  2014.
+
+\bibitem[Kaunitz et~al.(2017)Kaunitz, Zhong, and Kreiner]{kaunitz2017}
+Lisandro Kaunitz, Shenjun Zhong, and Javier Kreiner.
+\newblock Beating the bookies with their own numbers, and how the online sports
+  betting market is rigged.
+\newblock \emph{arXiv preprint arXiv:1710.02824}, 2017.
+
+\bibitem[Krieger and Fodor(2013)]{krieger2013}
+Kevin Krieger and Andy Fodor.
+\newblock Price movements and the prevalence of informed traders: the case of
+  line movement in college basketball.
+\newblock \emph{Journal of Economics and Business}, 68:\penalty0 70--82, 2013.
+
+\bibitem[Levitt(2004)]{levitt2004}
+Steven~D. Levitt.
+\newblock Why are gambling markets organised so differently from financial
+  markets?
+\newblock \emph{The Economic Journal}, 114\penalty0 (495):\penalty0 223--246,
+  2004.
+
+\bibitem[Lopez et~al.(2018)Lopez, Matthews, and Baumer]{lopez2018}
+Michael~J. Lopez, Gregory~J. Matthews, and Benjamin~S. Baumer.
+\newblock How often does the best team win? {A} unified approach to
+  understanding randomness in {N}orth {A}merican sport.
+\newblock \emph{The Annals of Applied Statistics}, 12\penalty0 (4):\penalty0
+  2483--2516, 2018.
+
+\bibitem[Moskowitz(2021)]{moskowitz2021}
+Tobias~J. Moskowitz.
+\newblock Asset pricing and sports betting.
+\newblock \emph{Journal of Finance}, 76\penalty0 (6):\penalty0 3153--3209,
+  2021.
+
+\bibitem[{nflverse}(2026)]{nflverse}
+{nflverse}.
+\newblock {NFL} play-by-play, schedule, roster and injury data.
+\newblock \url{https://nflverse.nflverse.com}, 2026.
+
+\bibitem[Paul and Weinbach(2007)]{paulweinbach2007}
+Rodney~J. Paul and Andrew~P. Weinbach.
+\newblock Does {Sportsbook.com} set pointspreads to maximize profits? {Tests}
+  of the {Levitt} model of sportsbook behavior.
+\newblock \emph{Journal of Prediction Markets}, 1\penalty0 (3):\penalty0
+  209--218, 2007.
+
+\bibitem[Polson and Stern(2015)]{polsonstern2015}
+Nicholas~G. Polson and Hal~S. Stern.
+\newblock The implied volatility of a sports game.
+\newblock \emph{Journal of Quantitative Analysis in Sports}, 11\penalty0
+  (3):\penalty0 145--153, 2015.
+
+\bibitem[Sauer(1998)]{sauer1998}
+Raymond~D. Sauer.
+\newblock The economics of wagering markets.
+\newblock \emph{Journal of Economic Literature}, 36\penalty0 (4):\penalty0
+  2021--2064, 1998.
+
+\bibitem[Shin(1993)]{shin1993}
+Hyun~Song Shin.
+\newblock Measuring the incidence of insider trading in a market for
+  state-contingent claims.
+\newblock \emph{The Economic Journal}, 103\penalty0 (420):\penalty0 1141--1153,
+  1993.
+
+\bibitem[Simon(2024)]{simon2024}
+Jeffrey Simon.
+\newblock Inefficient forecasts at the sportsbook: an analysis of real-time
+  betting line movement.
+\newblock \emph{Management Science}, 70\penalty0 (12):\penalty0 8583--8611,
+  2024.
+
+\bibitem[Song et~al.(2007)Song, Boulier, and Stekler]{songboulierstekler2007}
+ChiUng Song, Bryan~L. Boulier, and Herman~O. Stekler.
+\newblock The comparative accuracy of judgmental and model forecasts of
+  {A}merican football games.
+\newblock \emph{International Journal of Forecasting}, 23\penalty0
+  (3):\penalty0 405--413, 2007.
+
+\bibitem[Stern(1991)]{stern1991}
+Hal~S. Stern.
+\newblock On the probability of winning a football game.
+\newblock \emph{The American Statistician}, 45\penalty0 (3):\penalty0 179--183,
+  1991.
+
+\bibitem[Stern(1994)]{stern1994}
+Hal~S. Stern.
+\newblock A {B}rownian motion model for the progress of sports scores.
+\newblock \emph{Journal of the American Statistical Association}, 89\penalty0
+  (427):\penalty0 1128--1134, 1994.
+
+\bibitem[Szalkowski and Nelson(2012)]{szalkowski2012}
+Greg Szalkowski and Michael~L. Nelson.
+\newblock The performance of betting lines for predicting the outcome of {NFL}
+  games.
+\newblock \emph{arXiv preprint arXiv:1211.4000}, 2012.
+
+\bibitem[Walsh and Joshi(2024)]{walsh2024}
+Conor Walsh and Alok Joshi.
+\newblock Machine learning for sports betting: should model selection be based
+  on accuracy or calibration?
+\newblock \emph{Machine Learning with Applications}, 16:\penalty0 100539, 2024.
+
+\bibitem[Wolfers and Zitzewitz(2006)]{wolferszitzewitz2006}
+Justin Wolfers and Eric Zitzewitz.
+\newblock Interpreting prediction market prices as probabilities.
+\newblock Technical Report Working Paper 12200, National Bureau of Economic
+  Research, 2006.
+
+\bibitem[Wunderlich and Memmert(2020)]{wunderlich2020}
+Fabian Wunderlich and Daniel Memmert.
+\newblock Are betting returns a useful measure of accuracy in (sports)
+  forecasting?
+\newblock \emph{International Journal of Forecasting}, 36\penalty0
+  (2):\penalty0 713--722, 2020.
+
+\bibitem[Yurko et~al.(2019)Yurko, Ventura, and Horowitz]{yurko2019}
+Ronald Yurko, Samuel Ventura, and Maksim Horowitz.
+\newblock {nflWAR}: a reproducible method for offensive player evaluation in
+  football.
+\newblock \emph{Journal of Quantitative Analysis in Sports}, 15\penalty0
+  (3):\penalty0 163--183, 2019.
+
+\bibitem[Zuber et~al.(1985)Zuber, Gandar, and Bowers]{zuber1985}
+Richard~A. Zuber, John~M. Gandar, and Benny~D. Bowers.
+\newblock Beating the spread: testing the efficiency of the gambling market for
+  {N}ational {F}ootball {L}eague games.
+\newblock \emph{Journal of Political Economy}, 93\penalty0 (4):\penalty0
+  800--806, 1985.
+
+\end{thebibliography}

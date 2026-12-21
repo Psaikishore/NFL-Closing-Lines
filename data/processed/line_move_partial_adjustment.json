@@ -1,0 +1,87 @@
+{
+ "games": 3562,
+ "moved_pct": 77.3,
+ "mean_abs_move": 1.21,
+ "close_prediction_walk_forward_2014_2025": {
+  "games": 3028,
+  "mae_vs_close": {
+   "opener (no change)": 1.189,
+   "ridge forecast as the close": 1.406,
+   "open + lambda * (ridge - open)": 1.202,
+   "open + w_elo*(Elo-open) + w_nfelo*(nfelo-open)": 1.202
+  },
+  "rmse_vs_close": {
+   "opener (no change)": 1.877,
+   "open + lambda * (ridge - open)": 1.731,
+   "open + w_elo*(Elo-open) + w_nfelo*(nfelo-open)": 1.727
+  },
+  "direction_of_move_correct_pct": 62.5,
+  "when_|signal|>2": {
+   "games": 459,
+   "mae_opener": 1.905,
+   "mae_partial_adjustment": 1.83,
+   "direction_correct_pct": 74.3
+  }
+ },
+ "lambda_by_era": {
+  "2013-2016": [
+   0.446,
+   0.042,
+   1068
+  ],
+  "2017-2020": [
+   0.461,
+   0.036,
+   1070
+  ],
+  "2021-2025": [
+   0.538,
+   0.031,
+   1424
+  ]
+ },
+ "lambda_by_size_of_disagreement": {
+  "|signal| in (0,1]": [
+   0.382,
+   0.06,
+   1984,
+   0.18
+  ],
+  "|signal| in (1,2]": [
+   0.378,
+   0.037,
+   1051,
+   0.54
+  ],
+  "|signal| in (2,3]": [
+   0.434,
+   0.045,
+   399,
+   0.99
+  ],
+  "|signal| in (3,99]": [
+   0.727,
+   0.066,
+   128,
+   2.45
+  ]
+ },
+ "lambda_by_key_number": {
+  "signal crosses 3 or 7": [
+   0.518,
+   0.039,
+   536
+  ],
+  "does not": [
+   0.478,
+   0.025,
+   3026
+  ]
+ },
+ "market_weights_full_sample": {
+  "w_elo": -0.043,
+  "w_nfelo": 0.344,
+  "r2": 0.15
+ },
+ "r2_move_on_signal": 0.142
+}

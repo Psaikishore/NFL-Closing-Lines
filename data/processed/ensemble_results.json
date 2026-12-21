@@ -1,0 +1,185 @@
+{
+  "margin": {
+    "rf": {
+      "mae": 10.209,
+      "weights": {
+        "rf_margin": 1.02
+      },
+      "seasons": "2013-2025"
+    },
+    "ridge": {
+      "mae": 10.2,
+      "weights": {
+        "ridge_margin": 0.97
+      },
+      "seasons": "2013-2025"
+    },
+    "elo": {
+      "mae": 10.259,
+      "weights": {
+        "elo_spread": 1.02
+      },
+      "seasons": "2013-2025"
+    },
+    "nfelo": {
+      "mae": 10.031,
+      "weights": {
+        "nfelo": 1.16
+      },
+      "seasons": "2013-2025"
+    },
+    "fte_538": {
+      "mae": 10.303,
+      "weights": {
+        "fte": 1.0
+      },
+      "seasons": "2013-2020"
+    },
+    "nfelo_market_regressed": {
+      "mae": 9.973,
+      "weights": {
+        "nfelo_mkt": 1.13
+      },
+      "seasons": "2013-2025"
+    },
+    "open_line": {
+      "mae": 10.021,
+      "weights": {
+        "open_line": 1.04
+      },
+      "seasons": "2013-2025"
+    },
+    "close_line": {
+      "mae": 9.932,
+      "weights": {
+        "close_line": 1.06
+      },
+      "seasons": "2013-2025"
+    },
+    "stack: rf+ridge+elo": {
+      "mae": 10.182,
+      "weights": {
+        "rf_margin": 0.19,
+        "ridge_margin": 0.36,
+        "elo_spread": 0.51
+      },
+      "seasons": "2013-2025"
+    },
+    "stack: rf+ridge+elo+nfelo": {
+      "mae": 10.04,
+      "weights": {
+        "rf_margin": 0.07,
+        "ridge_margin": -0.05,
+        "elo_spread": 0.01,
+        "nfelo": 1.14
+      },
+      "seasons": "2013-2025"
+    },
+    "stack: rf+ridge+elo+nfelo+fte (to 2020)": {
+      "mae": 10.107,
+      "weights": {
+        "rf_margin": 0.13,
+        "ridge_margin": -0.1,
+        "elo_spread": -3.82,
+        "nfelo": 1.19,
+        "fte": 3.74
+      },
+      "seasons": "2013-2020"
+    },
+    "stack: ours+nfelo+open_line": {
+      "mae": 10.007,
+      "weights": {
+        "rf_margin": 0.03,
+        "ridge_margin": -0.08,
+        "elo_spread": -0.04,
+        "nfelo": 0.94,
+        "open_line": 0.31
+      },
+      "seasons": "2013-2025"
+    },
+    "stack: ours+nfelo+close_line": {
+      "mae": 9.952,
+      "weights": {
+        "rf_margin": -0.02,
+        "ridge_margin": -0.15,
+        "elo_spread": 0.01,
+        "nfelo": 0.72,
+        "close_line": 0.58
+      },
+      "seasons": "2013-2025"
+    },
+    "stack: open_line+close_line": {
+      "mae": 9.934,
+      "weights": {
+        "open_line": 0.14,
+        "close_line": 0.93
+      },
+      "seasons": "2013-2025"
+    },
+    "stack: everything": {
+      "mae": 9.957,
+      "weights": {
+        "rf_margin": -0.02,
+        "ridge_margin": -0.15,
+        "elo_spread": 0.04,
+        "nfelo": 0.76,
+        "open_line": -0.19,
+        "close_line": 0.7
+      },
+      "seasons": "2013-2025"
+    }
+  },
+  "margin_single_common": {
+    "rf": 10.215,
+    "ridge": 10.204,
+    "elo": 10.247,
+    "nfelo": 10.013,
+    "open_line": 10.015,
+    "close_line": 9.918,
+    "nfelo_market_regressed": 9.963,
+    "simple avg rf+ridge+elo+nfelo": 10.092,
+    "n_games": 3562
+  },
+  "total": {
+    "rf": {
+      "mae": 10.769,
+      "weights": {
+        "rf_total": 1.11
+      }
+    },
+    "ridge": {
+      "mae": 10.687,
+      "weights": {
+        "ridge_total": 0.94
+      }
+    },
+    "open_total": {
+      "mae": 10.475,
+      "weights": {
+        "open_total": 0.95
+      }
+    },
+    "close_total": {
+      "mae": 10.529,
+      "weights": {
+        "total_line": 0.97
+      }
+    },
+    "stack: rf+ridge+open": {
+      "mae": 10.466,
+      "weights": {
+        "rf_total": 0.16,
+        "ridge_total": 0.17,
+        "open_total": 0.76
+      }
+    },
+    "stack: rf+ridge+close": {
+      "mae": 10.537,
+      "weights": {
+        "rf_total": -0.16,
+        "ridge_total": 0.31,
+        "total_line": 0.83
+      }
+    }
+  }
+}

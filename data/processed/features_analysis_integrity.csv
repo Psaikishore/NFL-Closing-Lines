@@ -1,0 +1,27 @@
+check,status,n_bad,detail
+game_id unique,pass,0,
+"game_id matches season, week and teams",pass,0,
+at most one game per team and week,pass,0,
+franchise codes follow relocations,pass,0,
+targets all present or all absent,pass,0,
+margin = home_score - away_score,pass,0,
+total_pts = home_score + away_score,pass,0,
+home_win is 0.5 on a tie,warn,16,coded [0.0]; winner contracts pay 0.5
+no unplayed game before the last played one,pass,0,
+diff_x = home_x - away_x (228 pairs),pass,0,
+elo_diff = home_elo + home field - away_elo,pass,0,
+no infinite values,pass,0,
+no constant columns,pass,0,
+"probabilities in [0, 1]",pass,0,
+overround not negative,warn,1,2020_01_LV_CAR
+spread_line positive when the home team is favoured,pass,0,
+"weather plausible (wind <= 40 mph, temp in -30..120 F)",warn,3,"2008_02_TEN_CIN, 2016_13_NYG_PIT, 2023_13_SF_PHI"
+external ids are not numeric,warn,3,"gsis, pff, ftn pass an is_numeric_dtype feature filter"
+no feature has |rho| > 0.6 with its own game's score,pass,0,
+rolling form is null in a team's first game,pass,0,
+rolling windows stay populated on unplayed games,warn,1,l4 null on 38% of unplayed games
+a starter with prior dropbacks keeps that history,fail,89,"career_dropbacks = 0 on 30 unplayed and 59 played team-games, e.g. 2026_14_BUF_GB, 2026_14_PIT_JAX, 2026_14_PIT_JAX; the merge in qb_features needs a row for this game"
+QB experience is null when no starter is named,warn,64,"0 reads as a debut; e.g. 2026_15_SF_LAC, 2026_15_SEA_PHI, 2026_15_CHI_BUF"
+injury counts are null when no report exists,warn,79,"no report yet is stored as 0 injured on unplayed games; e.g. 2026_14_MIN_NE, 2026_14_KC_CIN, 2026_14_HOU_WAS"
+feature dictionary lists exactly the table's columns,pass,0,
+feature dictionary files ids under identifiers,warn,8,"gsis, pff, ftn, old_game_id, nfl_detail_id"

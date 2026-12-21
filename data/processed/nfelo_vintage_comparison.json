@@ -1,0 +1,16 @@
+{
+ "old_rows": 4737,
+ "new_rows": 4854,
+ "historical_games_compared": 4630,
+ "points_per_rating_point": 0.0373,
+ "share_of_historical_games_with_changed_rating": 1.0,
+ "rating_change_in_spread_points": {
+  "mean_abs": 0.236,
+  "median_abs": 0.191,
+  "p90_abs": 0.491,
+  "max_abs": 1.452
+ },
+ "historical_open_lines_changed": 0,
+ "historical_close_lines_changed": 0,
+ "2026_close_lines_changed": 9
+}

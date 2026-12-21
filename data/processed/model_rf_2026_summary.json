@@ -1,0 +1,23 @@
+{
+  "n_games": 48,
+  "brier": {
+    "random forest -> grid": 0.22993785472638031,
+    "Elo": 0.23060856879432948,
+    "Kalshi pre-kickoff": 0.2323089183913427,
+    "sportsbook closing": 0.23274229081721445
+  },
+  "mae_margin": {
+    "random forest": 11.049037242564724,
+    "closing spread": 10.40625
+  },
+  "mae_total": {
+    "random forest": 11.728768429562132,
+    "closing total": 11.104166666666666
+  },
+  "corr_rf_vs_kalshi": 0.8657771231925661,
+  "mean_abs_gap_rf_vs_kalshi": 0.06957389340677426,
+  "winner_accuracy": {
+    "random forest": 0.6041666666666666,
+    "Kalshi": 0.6666666666666666
+  }
+}
